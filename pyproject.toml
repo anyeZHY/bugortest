@@ -1,0 +1,5 @@
+[tool.black]
+line-length = 120
+target-version = ["py311"]
+# tasks/ holds unmodified third-party library code; task patches are diffs against it, so never reformat it
+extend-exclude = "^/tasks/"

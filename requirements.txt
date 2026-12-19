@@ -1,0 +1,5 @@
+# Inference environment (Python 3.11): bugortest.run / bugortest.agent. The evaluator and the sandbox check use the
+# standard library only. torch 2.13.0 (CUDA 13.0 build) was installed as a dependency of vllm; vllm is only needed
+# when bugortest.run starts the server itself (not with --base-url).
+vllm==0.32.0
+openai==3.37.0

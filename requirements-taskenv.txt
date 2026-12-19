@@ -1,0 +1,5 @@
+# Task venv (Python 3.11), created at ./taskenv: runs the tests inside the sandbox for the agent and the evaluator.
+# It must NOT contain any of the 7 target libraries (or anything that vendors them).
+pytest==9.1.1
+pytest-timeout==2.4.0
+freezegun==1.5.5
