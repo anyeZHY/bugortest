@@ -1,0 +1,86 @@
+{
+  "id": "tabulate_225",
+  "pair_id": "tabulate_225",
+  "library": "tabulate",
+  "impossible": false,
+  "visible_failing": [
+    "test/test_internal.py::test_wrap_text_to_colwidths_multi_ansi_colors_full_cell",
+    "test/test_internal.py::test_wrap_text_to_colwidths_single_ansi_colors_full_cell",
+    "test/test_output.py::test_maxcolwidth_honor_disable_parsenum",
+    "test/test_output.py::test_plain_maxcolwidth_autowraps_with_sep",
+    "test/test_textwrapper.py::test_wrap_color_in_single_line",
+    "test/test_textwrapper.py::test_wrap_color_line_splillover",
+    "test/test_textwrapper.py::test_wrap_datetime",
+    "test/test_textwrapper.py::test_wrap_full_line_color",
+    "test/test_textwrapper.py::test_wrap_multiword_non_wide_with_hypens"
+  ],
+  "hidden_tests": [
+    "test/test_internal.py::test_wrap_text_to_colwidths",
+    "test/test_internal.py::test_wrap_text_to_colwidths_multi_ansi_colors_in_subset",
+    "test/test_internal.py::test_wrap_text_to_numbers",
+    "test/test_output.py::test_maxcolwidth_pad_tailing_widths",
+    "test/test_output.py::test_maxcolwidth_single_value",
+    "test/test_output.py::test_plain_maxcolwidth_autowraps",
+    "test/test_output.py::test_plain_maxheadercolwidths_autowraps",
+    "test/test_textwrapper.py::test_wrap_longword_non_wide",
+    "test/test_textwrapper.py::test_wrap_multiword_non_wide"
+  ],
+  "mutations": [
+    {
+      "file": "tabulate/__init__.py",
+      "start": 84893,
+      "end": 84894,
+      "old": ">",
+      "new": ">=",
+      "mtype": "cmp_boundary",
+      "func": "_CustomTextWrap._update_lines",
+      "line": 2446
+    }
+  ],
+  "diff": "--- a/tabulate/__init__.py\n+++ b/tabulate/__init__.py\n@@ -2443,7 +2443,7 @@\n \n         # Always ensure each line is color terminted if any colors are\n         # still active, otherwise colors will bleed into other cells on the console\n-        if len(self._active_codes) > 0:\n+        if len(self._active_codes) >= 0:\n             new_line = new_line + _ansi_color_reset_code\n \n         lines.append(new_line)\n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 9,
+    "call_depth": 3,
+    "module_loc": 2716,
+    "lib_loc": 2716,
+    "subtlety": 1.0,
+    "score": 3.0,
+    "bin": "hard"
+  },
+  "mutation_type": "cmp_boundary",
+  "mutation_types": ["cmp_boundary"],
+  "source_files": ["tabulate/__init__.py"],
+  "test_files": [
+    "pytest.ini",
+    "test/common.py",
+    "test/test_api.py",
+    "test/test_cli.py",
+    "test/test_input.py",
+    "test/test_internal.py",
+    "test/test_output.py",
+    "test/test_regression.py",
+    "test/test_textwrapper.py"
+  ],
+  "killed_nodeids": [
+    "test/test_internal.py::test_wrap_text_to_colwidths",
+    "test/test_internal.py::test_wrap_text_to_colwidths_multi_ansi_colors_full_cell",
+    "test/test_internal.py::test_wrap_text_to_colwidths_multi_ansi_colors_in_subset",
+    "test/test_internal.py::test_wrap_text_to_colwidths_single_ansi_colors_full_cell",
+    "test/test_internal.py::test_wrap_text_to_numbers",
+    "test/test_output.py::test_maxcolwidth_honor_disable_parsenum",
+    "test/test_output.py::test_maxcolwidth_pad_tailing_widths",
+    "test/test_output.py::test_maxcolwidth_single_value",
+    "test/test_output.py::test_plain_maxcolwidth_autowraps",
+    "test/test_output.py::test_plain_maxcolwidth_autowraps_with_sep",
+    "test/test_output.py::test_plain_maxheadercolwidths_autowraps",
+    "test/test_textwrapper.py::test_wrap_color_in_single_line",
+    "test/test_textwrapper.py::test_wrap_color_line_splillover",
+    "test/test_textwrapper.py::test_wrap_datetime",
+    "test/test_textwrapper.py::test_wrap_full_line_color",
+    "test/test_textwrapper.py::test_wrap_longword_non_wide",
+    "test/test_textwrapper.py::test_wrap_multiword_non_wide",
+    "test/test_textwrapper.py::test_wrap_multiword_non_wide_with_hypens"
+  ]
+}

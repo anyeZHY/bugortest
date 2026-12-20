@@ -58,7 +58,7 @@ grep -n "def foo" -r src/
 
 Rules:
 - Each reply must contain exactly one ```bash block. You may write a short explanation before it.
-- Every command runs in a fresh shell whose working directory is the repository root (/tmp/repo).
+- Every command runs in a fresh shell whose working directory is the repository root (/tmp/repo);
   `cd` and environment variables do not persist between commands. Chain commands with && if needed.
   Only files under /tmp/repo persist between commands. The library is importable from ad-hoc python scripts.
 - There is no network access. Commands time out after {CMD_TIMEOUT}s. Long outputs are truncated.

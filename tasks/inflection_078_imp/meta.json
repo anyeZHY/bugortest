@@ -1,0 +1,59 @@
+{
+  "id": "inflection_078_imp",
+  "pair_id": "inflection_078",
+  "library": "inflection",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "test_inflection.py::test_camelize_with_lower_downcases_the_first_letter",
+    "file": "test_inflection.py",
+    "old": "'capital'",
+    "new": "'capitaX'",
+    "compared_expr": "inflection.camelize('Capital', False)",
+    "line": 348
+  },
+  "visible_failing": [
+    "test_inflection.py::test_camelize",
+    "test_inflection.py::test_camelize_with_lower_downcases_the_first_letter"
+  ],
+  "hidden_tests": [
+    "test_inflection.py::test_camelize_with_lower_downcases_the_first_letter",
+    "test_inflection.py::test_camelize_with_underscores"
+  ],
+  "mutations": [
+    {
+      "file": "inflection/__init__.py",
+      "start": 5052,
+      "end": 5053,
+      "old": "1",
+      "new": "2",
+      "mtype": "const_off_by_one",
+      "func": "camelize",
+      "line": 166
+    }
+  ],
+  "diff": "--- a/inflection/__init__.py\n+++ b/inflection/__init__.py\n@@ -163,7 +163,7 @@\n         lowerCamelCase. Defaults to `True`.\n     \"\"\"\n     if uppercase_first_letter:\n-        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(1).upper(), string)\n+        return re.sub(r\"(?:^|_)(.)\", lambda m: m.group(2).upper(), string)\n     else:\n         return string[0].lower() + camelize(string)[1:]\n \n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 2,
+    "call_depth": 0,
+    "module_loc": 426,
+    "lib_loc": 426,
+    "subtlety": 1.0,
+    "score": 2.0,
+    "bin": "medium"
+  },
+  "mutation_type": "const_off_by_one",
+  "mutation_types": ["const_off_by_one"],
+  "source_files": ["inflection/__init__.py"],
+  "test_files": ["pytest.ini", "test_inflection.py"],
+  "killed_nodeids": [
+    "test_inflection.py::test_camelize[ApplicationController-application_controller]",
+    "test_inflection.py::test_camelize[Area51Controller-area51_controller]",
+    "test_inflection.py::test_camelize[Product-product]",
+    "test_inflection.py::test_camelize[SpecialGuest-special_guest]",
+    "test_inflection.py::test_camelize_with_lower_downcases_the_first_letter",
+    "test_inflection.py::test_camelize_with_underscores"
+  ]
+}

@@ -1,0 +1,44 @@
+--- a/src/semver/version.py
++++ b/src/semver/version.py
+@@ -147,7 +147,7 @@
+             elif isinstance(b, int):
+                 return 1
+             else:
+-                return _cmp(a, b)
++                return _cmp(b, a)
+ 
+         a_parts = [int(x) if x.isdigit() else x for x in (a or "").split(".")]
+         b_parts = [int(x) if x.isdigit() else x for x in (b or "").split(".")]
+--- a/tests/test_compare.py
++++ b/tests/test_compare.py
+@@ -4,21 +4,6 @@
+ from semver import Version, compare
+ 
+ 
+-@pytest.mark.parametrize(
+-    "left,right",
+-    [
+-        ("1.0.0", "2.0.0"),
+-        ("1.0.0-alpha", "1.0.0-alpha.1"),
+-        ("1.0.0-alpha.1", "1.0.0-alpha.beta"),
+-        ("1.0.0-alpha.beta", "1.0.0-beta"),
+-        ("1.0.0-beta", "1.0.0-beta.2"),
+-        ("1.0.0-beta.2", "1.0.0-beta.11"),
+-        ("1.0.0-beta.11", "1.0.0-rc.1"),
+-        ("1.0.0-rc.1", "1.0.0"),
+-    ],
+-)
+-def test_should_get_less(left, right):
+-    assert compare(left, right) == -1
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -119,8 +104,6 @@
+     assert compare(left, right) == expected
+ 
+ 
+-def test_should_get_more_rc1():
+-    assert compare("1.0.0-rc1", "1.0.0-rc0") == 1
+ 
+ 
+ def test_should_compare_prerelease_with_numbers_and_letters():

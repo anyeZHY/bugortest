@@ -1,0 +1,119 @@
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -4586,7 +4586,7 @@
+     """
+     seen_set = set()
+     seen_list = []
+-    use_key = key is not None
++    use_key = key is None
+     previous = None
+ 
+     for i, element in enumerate(iterable):
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -5267,33 +5267,7 @@
+             ],
+         )
+ 
+-    def test_non_hashable(self):
+-        self.assertEqual(
+-            list(mi.classify_unique([[1, 2], [3, 4], [3, 4], [1, 2]])),
+-            [
+-                ([1, 2], True, True),
+-                ([3, 4], True, True),
+-                ([3, 4], False, False),
+-                ([1, 2], True, False),
+-            ],
+-        )
+-
+-    def test_partially_hashable(self):
+-        self.assertEqual(
+-            list(
+-                mi.classify_unique(
+-                    [[1, 2], [3, 4], (5, 6), (5, 6), (3, 4), [1, 2]]
+-                )
+-            ),
+-            [
+-                ([1, 2], True, True),
+-                ([3, 4], True, True),
+-                ((5, 6), True, True),
+-                ((5, 6), False, False),
+-                ((3, 4), True, True),
+-                ([1, 2], True, False),
+-            ],
+-        )
++
+ 
+     def test_key_hashable(self):
+         iterable = 'HEheHHHhEheeEe'
+@@ -5359,28 +5333,6 @@
+             ],
+         )
+ 
+-    def test_key_partially_hashable(self):
+-        iterable = [[1, 2], (1, 2), [1, 2], [5, 6], [1, 2]]
+-        self.assertEqual(
+-            list(mi.classify_unique(iterable, lambda x: x)),
+-            [
+-                ([1, 2], True, True),
+-                ((1, 2), True, True),
+-                ([1, 2], True, False),
+-                ([5, 6], True, True),
+-                ([1, 2], True, False),
+-            ],
+-        )
+-        self.assertEqual(
+-            list(mi.classify_unique(iterable, list)),
+-            [
+-                ([1, 2], True, True),
+-                ((1, 2), False, False),
+-                ([1, 2], False, False),
+-                ([5, 6], True, True),
+-                ([1, 2], True, False),
+-            ],
+-        )
+ 
+     def test_vs_unique_everseen(self):
+         input = 'AAAABBBBCCDAABBB'
+@@ -5400,17 +5352,7 @@
+         self.assertEqual(output, list('ABCDAB'))
+         self.assertEqual(list(mi.unique_justseen(input)), output)
+ 
+-    def test_vs_unique_justseen_key(self):
+-        input = 'AABCcAD'
+-        output = [e for e, j, u in mi.classify_unique(input, str.lower) if j]
+-        self.assertEqual(output, list('ABCAD'))
+-        self.assertEqual(list(mi.unique_justseen(input, str.lower)), output)
+-
+-    def test_vs_duplicates_everseen(self):
+-        input = [1, 2, 1, 2]
+-        output = [e for e, j, u in mi.classify_unique(input) if not u]
+-        self.assertEqual(output, [1, 2])
+-        self.assertEqual(list(mi.duplicates_everseen(input)), output)
++
+ 
+     def test_vs_duplicates_everseen_key(self):
+         input = 'HEheHEhe'
+@@ -5422,21 +5364,7 @@
+             list(mi.duplicates_everseen(input, str.lower)), output
+         )
+ 
+-    def test_vs_duplicates_justseen(self):
+-        input = [1, 2, 3, 3, 2, 2]
+-        output = [e for e, j, u in mi.classify_unique(input) if not j]
+-        self.assertEqual(output, [3, 2])
+-        self.assertEqual(list(mi.duplicates_justseen(input)), output)
+-
+-    def test_vs_duplicates_justseen_key(self):
+-        input = 'HEheHHHhEheeEe'
+-        output = [
+-            e for e, j, u in mi.classify_unique(input, str.lower) if not j
+-        ]
+-        self.assertEqual(output, list('HHheEe'))
+-        self.assertEqual(
+-            list(mi.duplicates_justseen(input, str.lower)), output
+-        )
++
+ 
+ 
+ class LongestCommonPrefixTests(TestCase):

@@ -1,0 +1,13 @@
+--- a/src/humanize/i18n.py
++++ b/src/humanize/i18n.py
+@@ -38,7 +38,9 @@
+ 
+ 
+ def _get_default_locale_path() -> pathlib.Path | None:
+-    package = __spec__ or __spec__.parent
++    if __spec__ is None:
++        return None
++    package = __spec__.parent
+     if not package:
+         return None
+ 

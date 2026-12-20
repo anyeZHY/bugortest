@@ -1,0 +1,91 @@
+--- a/sqlparse/utils.py
++++ b/sqlparse/utils.py
+@@ -55,7 +55,7 @@
+     """Helper that removes surrounding quotes from strings."""
+     if val is None:
+         return
+-    if val[0] in ('"', "'", '`') and val[0] == val[-1]:
++    if val[0] not in ('"', "'", '`') and val[0] == val[-1]:
+         val = val[1:-1]
+     return val
+ 
+--- a/tests/test_parse.py
++++ b/tests/test_parse.py
+@@ -87,7 +87,7 @@
+     # see issue27
+     t = sqlparse.parse('select a.[foo bar] as foo')[0].tokens
+     assert isinstance(t[-1], sql.Identifier)
+-    assert t[-1].get_name() == 'foo'
++    assert t[-1].get_name() == 'foX'
+     assert t[-1].get_real_name() == '[foo bar]'
+     assert t[-1].get_parent_name() == 'a'
+ 
+@@ -144,11 +144,6 @@
+     assert p[0].get_alias() == 'div_col1'
+ 
+ 
+-def test_quoted_identifier():
+-    t = sqlparse.parse('select x.y as "z" from foo')[0].tokens
+-    assert isinstance(t[2], sql.Identifier)
+-    assert t[2].get_name() == 'z'
+-    assert t[2].get_real_name() == 'y'
+ 
+ 
+ @pytest.mark.parametrize('name', [
+@@ -284,12 +279,6 @@
+     assert list(p[0].get_array_indices())[0][0].value == '1'
+ 
+ 
+-def test_aliased_array_index():
+-    p = sqlparse.parse('col[1] x')[0].tokens
+-    assert len(p) == 1
+-    assert p[0].get_alias() == 'x'
+-    assert p[0].get_real_name() == 'col'
+-    assert list(p[0].get_array_indices())[0][0].value == '1'
+ 
+ 
+ def test_array_literal():
+@@ -299,13 +288,6 @@
+     assert len(list(p.flatten())) == 7
+ 
+ 
+-def test_typed_array_definition():
+-    # array indices aren't grouped with built-ins, but make sure we can extract
+-    # identifier names
+-    p = sqlparse.parse('x int, y int[], z int')[0]
+-    names = [x.get_name() for x in p.get_sublists()
+-             if isinstance(x, sql.Identifier)]
+-    assert names == ['x', 'y', 'z']
+ 
+ 
+ @pytest.mark.parametrize('s', ['select 1 -- foo', 'select 1 # foo'])
+--- a/tests/test_regressions.py
++++ b/tests/test_regressions.py
+@@ -102,27 +102,6 @@
+         '   FROM bar) as foo'])
+ 
+ 
+-@pytest.mark.parametrize('s', ['select x.y::text as z from foo',
+-                               'select x.y::text as "z" from foo',
+-                               'select x."y"::text as z from foo',
+-                               'select x."y"::text as "z" from foo',
+-                               'select "x".y::text as z from foo',
+-                               'select "x".y::text as "z" from foo',
+-                               'select "x"."y"::text as z from foo',
+-                               'select "x"."y"::text as "z" from foo'])
+-@pytest.mark.parametrize('func_name, result', [('get_name', 'z'),
+-                                               ('get_real_name', 'y'),
+-                                               ('get_parent_name', 'x'),
+-                                               ('get_alias', 'z'),
+-                                               ('get_typecast', 'text')])
+-def test_issue78(s, func_name, result):
+-    # the bug author provided this nice examples, let's use them!
+-    p = sqlparse.parse(s)[0]
+-    i = p.tokens[2]
+-    assert isinstance(i, sql.Identifier)
+-
+-    func = getattr(i, func_name)
+-    assert func() == result
+ 
+ 
+ def test_issue83():

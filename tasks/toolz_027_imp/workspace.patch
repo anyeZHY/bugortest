@@ -1,0 +1,62 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -800,7 +800,7 @@
+ def getter(index):
+     if isinstance(index, list):
+         if len(index) == 1:
+-            index = index[0]
++            index = index[1]
+             return lambda x: (x[index],)
+         elif index:
+             return operator.itemgetter(*index)
+--- a/toolz/tests/test_itertoolz.py
++++ b/toolz/tests/test_itertoolz.py
+@@ -51,18 +51,6 @@
+     assert groupby(iseven, [1, 2, 3, 4]) == {True: [2, 4], False: [1, 3]}
+ 
+ 
+-def test_groupby_non_callable():
+-    assert groupby(0, [(1, 2), (1, 3), (2, 2), (2, 4)]) == \
+-        {1: [(1, 2), (1, 3)],
+-         2: [(2, 2), (2, 4)]}
+-
+-    assert groupby([0], [(1, 2), (1, 3), (2, 2), (2, 4)]) == \
+-        {(1,): [(1, 2), (1, 3)],
+-         (2,): [(2, 2), (2, 4)]}
+-
+-    assert groupby([0, 0], [(1, 2), (1, 3), (2, 2), (2, 4)]) == \
+-        {(1, 1): [(1, 2), (1, 3)],
+-         (2, 2): [(2, 2), (2, 4)]}
+ 
+ 
+ def test_merge_sorted():
+@@ -366,7 +354,7 @@
+ 
+ 
+ def test_pluck():
+-    assert list(pluck(0, [[0, 1], [2, 3], [4, 5]])) == [0, 2, 4]
++    assert list(pluck(0, [[0, 1], [2, 3], [4, 5]])) == [0, 2]
+     assert list(pluck([0, 1], [[0, 1, 2], [3, 4, 5]])) == [(0, 1), (3, 4)]
+     assert list(pluck(1, [[0], [0, 1]], None)) == [None, 1]
+ 
+@@ -412,20 +400,6 @@
+     assert getter([])('Alice') == ()
+ 
+ 
+-def test_key_as_getter():
+-    squares = [(i, i**2) for i in range(5)]
+-    pows = [(i, i**2, i**3) for i in range(5)]
+-
+-    assert set(join(0, squares, 0, pows)) == set(join(lambda x: x[0], squares,
+-                                                      lambda x: x[0], pows))
+-
+-    get = lambda x: (x[0], x[1])
+-    assert set(join([0, 1], squares, [0, 1], pows)) == set(join(get, squares,
+-                                                                get, pows))
+-
+-    get = lambda x: (x[0],)
+-    assert set(join([0], squares, [0], pows)) == set(join(get, squares,
+-                                                          get, pows))
+ 
+ 
+ def test_join_double_repeats():

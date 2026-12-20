@@ -1,0 +1,67 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -872,7 +872,7 @@
+     """
+     if not callable(leftkey):
+         leftkey = getter(leftkey)
+-    if not callable(rightkey):
++    if callable(rightkey):
+         rightkey = getter(rightkey)
+ 
+     d = groupby(leftkey, leftseq)
+--- a/toolz/tests/test_itertoolz.py
++++ b/toolz/tests/test_itertoolz.py
+@@ -412,49 +412,10 @@
+     assert getter([])('Alice') == ()
+ 
+ 
+-def test_key_as_getter():
+-    squares = [(i, i**2) for i in range(5)]
+-    pows = [(i, i**2, i**3) for i in range(5)]
+-
+-    assert set(join(0, squares, 0, pows)) == set(join(lambda x: x[0], squares,
+-                                                      lambda x: x[0], pows))
+-
+-    get = lambda x: (x[0], x[1])
+-    assert set(join([0, 1], squares, [0, 1], pows)) == set(join(get, squares,
+-                                                                get, pows))
+-
+-    get = lambda x: (x[0],)
+-    assert set(join([0], squares, [0], pows)) == set(join(get, squares,
+-                                                          get, pows))
+-
+-
+-def test_join_double_repeats():
+-    names = [(1, 'one'), (2, 'two'), (3, 'three'), (1, 'uno'), (2, 'dos')]
+-    fruit = [('apple', 1), ('orange', 1), ('banana', 2), ('coconut', 2)]
+-
+-    result = set(starmap(add, join(first, names, second, fruit)))
+-
+-    expected = {(1, 'one', 'apple', 1),
+-                    (1, 'one', 'orange', 1),
+-                    (2, 'two', 'banana', 2),
+-                    (2, 'two', 'coconut', 2),
+-                    (1, 'uno', 'apple', 1),
+-                    (1, 'uno', 'orange', 1),
+-                    (2, 'dos', 'banana', 2),
+-                    (2, 'dos', 'coconut', 2)}
+-
+-    assert result == expected
+-
+-
+-def test_join_missing_element():
+-    names = [(1, 'one'), (2, 'two'), (3, 'three')]
+-    fruit = [('apple', 5), ('orange', 1)]
+-
+-    result = set(starmap(add, join(first, names, second, fruit)))
+-
+-    expected = {(1, 'one', 'orange', 1)}
+-
+-    assert result == expected
++
++
++
++
+ 
+ 
+ def test_left_outer_join():

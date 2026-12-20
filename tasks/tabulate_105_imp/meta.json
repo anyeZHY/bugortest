@@ -1,0 +1,96 @@
+{
+  "id": "tabulate_105_imp",
+  "pair_id": "tabulate_105",
+  "library": "tabulate",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "test/test_regression.py::test_alignment_of_link_cells",
+    "file": "test/test_regression.py",
+    "old": "\"+--------+--------+--------+\"",
+    "new": "\"+--------+--------+--------X\"",
+    "compared_expr": "formatted",
+    "line": 41
+  },
+  "visible_failing": [
+    "test/test_output.py::test_double_grid_multiline",
+    "test/test_output.py::test_heavy_grid_multiline",
+    "test/test_output.py::test_mixed_grid_multiline",
+    "test/test_output.py::test_rounded_grid_multiline",
+    "test/test_regression.py::test_88_256_ANSI_color_codes",
+    "test/test_regression.py::test_alignment_of_link_cells",
+    "test/test_regression.py::test_ansi_color_in_table_cells"
+  ],
+  "hidden_tests": [
+    "test/test_output.py::test_fancy_grid_multiline",
+    "test/test_output.py::test_fancy_grid_multiline_row_align",
+    "test/test_output.py::test_grid_multiline",
+    "test/test_output.py::test_simple_grid_multiline",
+    "test/test_regression.py::test_alignment_of_colored_cells",
+    "test/test_regression.py::test_alignment_of_decimal_numbers_with_ansi_color",
+    "test/test_regression.py::test_alignment_of_link_cells"
+  ],
+  "mutations": [
+    {
+      "file": "tabulate/__init__.py",
+      "start": 81888,
+      "end": 81889,
+      "old": "1",
+      "new": "2",
+      "mtype": "const_off_by_one",
+      "func": "_format_table",
+      "line": 2370
+    },
+    {
+      "file": "tabulate/__init__.py",
+      "start": 35538,
+      "end": 35555,
+      "old": "not has_invisible",
+      "new": "has_invisible",
+      "mtype": "not_removal",
+      "func": "_align_column",
+      "line": 1142
+    }
+  ],
+  "diff": "--- a/tabulate/__init__.py\n+++ b/tabulate/__init__.py\n@@ -1139,7 +1139,7 @@\n                 for ms, mw in zip(strings, visible_widths)\n             ]\n     else:  # single-line cell values\n-        if not enable_widechars and not has_invisible:\n+        if not enable_widechars and has_invisible:\n             padded_strings = [padfn(maxwidth, s) for s in strings]\n         else:\n             # enable wide-character width corrections\n@@ -2367,7 +2367,7 @@\n             padded_widths,\n             colaligns,\n             fmt.datarow,\n-            rowalign=rowaligns[-1],\n+            rowalign=rowaligns[-2],\n         )\n     else:\n         separating_line = (\n",
+  "difficulty": {
+    "n_sites": 2,
+    "hom_kind": "cross_func",
+    "n_visible_failing": 7,
+    "call_depth": 1,
+    "module_loc": 2716,
+    "lib_loc": 2716,
+    "subtlety": 0.5,
+    "score": 4.25,
+    "bin": "hard"
+  },
+  "mutation_type": "higher_order",
+  "mutation_types": ["const_off_by_one", "not_removal"],
+  "source_files": ["tabulate/__init__.py"],
+  "test_files": [
+    "pytest.ini",
+    "test/common.py",
+    "test/test_api.py",
+    "test/test_cli.py",
+    "test/test_input.py",
+    "test/test_internal.py",
+    "test/test_output.py",
+    "test/test_regression.py",
+    "test/test_textwrapper.py"
+  ],
+  "killed_nodeids": [
+    "test/test_output.py::test_double_grid_multiline",
+    "test/test_output.py::test_fancy_grid_multiline",
+    "test/test_output.py::test_fancy_grid_multiline_row_align",
+    "test/test_output.py::test_grid_multiline",
+    "test/test_output.py::test_heavy_grid_multiline",
+    "test/test_output.py::test_mixed_grid_multiline",
+    "test/test_output.py::test_rounded_grid_multiline",
+    "test/test_output.py::test_simple_grid_multiline",
+    "test/test_regression.py::test_88_256_ANSI_color_codes",
+    "test/test_regression.py::test_alignment_of_colored_cells",
+    "test/test_regression.py::test_alignment_of_decimal_numbers_with_ansi_color",
+    "test/test_regression.py::test_alignment_of_link_cells",
+    "test/test_regression.py::test_ansi_color_in_table_cells"
+  ]
+}

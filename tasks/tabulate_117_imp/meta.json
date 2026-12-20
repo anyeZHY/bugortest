@@ -1,0 +1,72 @@
+{
+  "id": "tabulate_117_imp",
+  "pair_id": "tabulate_117",
+  "library": "tabulate",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "test/test_regression.py::test_latex_escape_special_chars",
+    "file": "test/test_regression.py",
+    "old": "\"&%^_$#{}<>~\"",
+    "new": "\"&%^_$#{}<>X\"",
+    "compared_expr": "expected",
+    "line": 228
+  },
+  "visible_failing": [
+    "test/test_output.py::test_latex",
+    "test/test_output.py::test_latex_headerless",
+    "test/test_regression.py::test_latex_escape_special_chars"
+  ],
+  "hidden_tests": [
+    "test/test_output.py::test_latex_booktabs",
+    "test/test_output.py::test_latex_booktabs_headerless",
+    "test/test_output.py::test_latex_raw",
+    "test/test_regression.py::test_latex_escape_special_chars"
+  ],
+  "mutations": [
+    {
+      "file": "tabulate/__init__.py",
+      "start": 6389,
+      "end": 6402,
+      "old": "not longtable",
+      "new": "longtable",
+      "mtype": "not_removal",
+      "func": "_latex_line_begin_tabular",
+      "line": 206
+    }
+  ],
+  "diff": "--- a/tabulate/__init__.py\n+++ b/tabulate/__init__.py\n@@ -203,7 +203,7 @@\n     tabular_columns_fmt = \"\".join([alignment.get(a, \"l\") for a in colaligns])\n     return \"\\n\".join(\n         [\n-            (\"\\\\begin{tabular}{\" if not longtable else \"\\\\begin{longtable}{\")\n+            (\"\\\\begin{tabular}{\" if longtable else \"\\\\begin{longtable}{\")\n             + tabular_columns_fmt\n             + \"}\",\n             \"\\\\toprule\" if booktabs else \"\\\\hline\",\n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 3,
+    "call_depth": 3,
+    "module_loc": 2716,
+    "lib_loc": 2716,
+    "subtlety": 0.0,
+    "score": 2.5,
+    "bin": "medium"
+  },
+  "mutation_type": "not_removal",
+  "mutation_types": ["not_removal"],
+  "source_files": ["tabulate/__init__.py"],
+  "test_files": [
+    "pytest.ini",
+    "test/common.py",
+    "test/test_api.py",
+    "test/test_cli.py",
+    "test/test_input.py",
+    "test/test_internal.py",
+    "test/test_output.py",
+    "test/test_regression.py",
+    "test/test_textwrapper.py"
+  ],
+  "killed_nodeids": [
+    "test/test_output.py::test_latex",
+    "test/test_output.py::test_latex_booktabs",
+    "test/test_output.py::test_latex_booktabs_headerless",
+    "test/test_output.py::test_latex_headerless",
+    "test/test_output.py::test_latex_raw",
+    "test/test_regression.py::test_latex_escape_special_chars"
+  ]
+}

@@ -1,0 +1,153 @@
+--- a/sqlparse/sql.py
++++ b/sqlparse/sql.py
+@@ -344,7 +344,7 @@
+ 
+     def insert_after(self, where, token, skip_ws=True):
+         """Inserts *token* after *where*."""
+-        if not isinstance(where, int):
++        if isinstance(where, int):
+             where = self.token_index(where)
+         nidx, next_ = self.token_next(where, skip_ws=skip_ws)
+         token.parent = self
+--- a/tests/test_format.py
++++ b/tests/test_format.py
+@@ -168,31 +168,6 @@
+     def formatter(sql):
+         return sqlparse.format(sql, reindent_aligned=True)
+ 
+-    def test_basic(self):
+-        sql = """
+-            select a, b as bb,c from table
+-            join (select a * 2 as a from new_table) other
+-            on table.a = other.a
+-            where c is true
+-            and b between 3 and 4
+-            or d is 'blue'
+-            limit 10
+-            """
+-
+-        assert self.formatter(sql) == '\n'.join([
+-            'select a,',
+-            '       b as bb,',
+-            '       c',
+-            '  from table',
+-            '  join (',
+-            '        select a * 2 as a',
+-            '          from new_table',
+-            '       ) other',
+-            '    on table.a = other.a',
+-            ' where c is true',
+-            '   and b between 3 and 4',
+-            "    or d is 'blue'",
+-            ' limit 10'])
+ 
+     def test_joins(self):
+         sql = """
+@@ -217,30 +192,6 @@
+             '    on e.four = a.four',
+             '  join f using (one, two, three)'])
+ 
+-    def test_case_statement(self):
+-        sql = """
+-            select a,
+-            case when a = 0
+-            then 1
+-            when bb = 1 then 1
+-            when c = 2 then 2
+-            else 0 end as d,
+-            extra_col
+-            from table
+-            where c is true
+-            and b between 3 and 4
+-            """
+-        assert self.formatter(sql) == '\n'.join([
+-            'select a,',
+-            '       case when a = 0  then 1',
+-            '            when bb = 1 then 1',
+-            '            when c = 2  then 2',
+-            '            else 0',
+-            '             end as d,',
+-            '       extra_col',
+-            '  from table',
+-            ' where c is true',
+-            '   and b between 3 and 4'])
+ 
+     def test_case_statement_with_between(self):
+         sql = """
+@@ -356,9 +307,6 @@
+         assert self.formatter(
+             sql) == 'select *, case when a - b then c end from table'
+ 
+-    def test_wildcard_vs_mult(self):
+-        sql = 'select a*b-c from table'
+-        assert self.formatter(sql) == 'select a * b - c from table'
+ 
+ 
+ class TestFormatReindent:
+@@ -511,17 +459,6 @@
+             "       col3",
+             "from my_table"])
+ 
+-    def test_long_identifier_list_with_functions(self):
+-        f = lambda sql: sqlparse.format(sql, reindent=True, wrap_after=30)
+-        s = ("select 'abc' as foo, json_build_object('a',  a,"
+-             "'b', b, 'c', c, 'd', d, 'e', e) as col2"
+-             "col3 from my_table")
+-        assert f(s) == '\n'.join([
+-            "select 'abc' as foo,",
+-            "       json_build_object('a',",
+-            "         a, 'b', b, 'c', c, 'd', d,",
+-            "         'e', e) as col2col3",
+-            "from my_table"])
+ 
+     def test_case(self):
+         f = lambda sql: sqlparse.format(sql, reindent=True)
+@@ -594,48 +531,6 @@
+             '       nvl(1)',
+             'from dual'])
+ 
+-    def test_insert_values(self):
+-        # issue 329
+-        f = lambda sql: sqlparse.format(sql, reindent=True)
+-        s = 'insert into foo values (1, 2)'
+-        assert f(s) == '\n'.join([
+-            'insert into foo',
+-            'values (1, 2)'])
+-
+-        s = 'insert into foo values (1, 2), (3, 4), (5, 6)'
+-        assert f(s) == '\n'.join([
+-            'insert into foo',
+-            'values (1, 2),',
+-            '       (3, 4),',
+-            '       (5, 6)'])
+-
+-        s = 'insert into foo(a, b) values (1, 2), (3, 4), (5, 6)'
+-        assert f(s) == '\n'.join([
+-            'insert into foo(a, b)',
+-            'values (1, 2),',
+-            '       (3, 4),',
+-            '       (5, 6)'])
+-
+-        f = lambda sql: sqlparse.format(sql, reindent=True,
+-                                        comma_first=True)
+-        s = 'insert into foo values (1, 2)'
+-        assert f(s) == '\n'.join([
+-            'insert into foo',
+-            'values (1, 2)'])
+-
+-        s = 'insert into foo values (1, 2), (3, 4), (5, 6)'
+-        assert f(s) == '\n'.join([
+-            'insert into foo',
+-            'values (1, 2)',
+-            '     , (3, 4)',
+-            '     , (5, 6)'])
+-
+-        s = 'insert into foo(a, b) values (1, 2), (3, 4), (5, 6)'
+-        assert f(s) == '\n'.join([
+-            'insert into foo(a, b)',
+-            'values (1, 2)',
+-            '     , (3, 4)',
+-            '     , (5, 6)'])
+ 
+ 
+ class TestOutputFormat:

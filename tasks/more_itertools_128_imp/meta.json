@@ -1,0 +1,58 @@
+{
+  "id": "more_itertools_128_imp",
+  "pair_id": "more_itertools_128",
+  "library": "more_itertools",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "tests/test_more.py::SideEffectTests::test_before_after",
+    "file": "tests/test_more.py",
+    "old": "['HEADER\\na\\n', 'HEADER\\na\\nb\\n']",
+    "new": "['HEADER\\na\\n']",
+    "compared_expr": "collector",
+    "line": 1196
+  },
+  "visible_failing": [
+    "tests/test_more.py::SideEffectTests::test_before_after",
+    "tests/test_more.py::SideEffectTests::test_before_fails"
+  ],
+  "hidden_tests": [
+    "tests/test_more.py::SideEffectTests::test_before_after",
+    "tests/test_more.py::SideEffectTests::test_chunked",
+    "tests/test_more.py::SideEffectTests::test_individual"
+  ],
+  "mutations": [
+    {
+      "file": "more_itertools/more.py",
+      "start": 39947,
+      "end": 39953,
+      "old": "is not",
+      "new": "is",
+      "mtype": "cmp_negate",
+      "func": "side_effect",
+      "line": 1340
+    }
+  ],
+  "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -1337,7 +1337,7 @@\n                 func(chunk)\n                 yield from chunk\n     finally:\n-        if after is not None:\n+        if after is None:\n             after()\n \n \n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 2,
+    "call_depth": 0,
+    "module_loc": 4980,
+    "lib_loc": 6061,
+    "subtlety": 0.0,
+    "score": 2.0,
+    "bin": "medium"
+  },
+  "mutation_type": "cmp_negate",
+  "mutation_types": ["cmp_negate"],
+  "source_files": ["more_itertools/__init__.py", "more_itertools/more.py", "more_itertools/recipes.py"],
+  "test_files": ["pytest.ini", "tests/__init__.py", "tests/test_more.py", "tests/test_recipes.py"],
+  "killed_nodeids": [
+    "tests/test_more.py::SideEffectTests::test_before_after",
+    "tests/test_more.py::SideEffectTests::test_before_fails",
+    "tests/test_more.py::SideEffectTests::test_chunked",
+    "tests/test_more.py::SideEffectTests::test_individual"
+  ]
+}

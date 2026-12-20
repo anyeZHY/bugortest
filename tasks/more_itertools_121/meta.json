@@ -1,0 +1,66 @@
+{
+  "id": "more_itertools_121",
+  "pair_id": "more_itertools_121",
+  "library": "more_itertools",
+  "impossible": false,
+  "visible_failing": [
+    "tests/test_more.py::ChunkedEvenTests::test_evenness",
+    "tests/test_more.py::IntersperseTest::test_n_zero",
+    "tests/test_more.py::IntersperseTest::test_nested",
+    "tests/test_more.py::IntersperseTest::test_not_iterable"
+  ],
+  "hidden_tests": [
+    "tests/test_more.py::ChunkedEvenTests::test_1",
+    "tests/test_more.py::IntersperseTest::test_even",
+    "tests/test_more.py::IntersperseTest::test_n",
+    "tests/test_more.py::IntersperseTest::test_odd"
+  ],
+  "mutations": [
+    {
+      "file": "more_itertools/more.py",
+      "start": 23413,
+      "end": 23415,
+      "old": "==",
+      "new": "!=",
+      "mtype": "cmp_negate",
+      "func": "intersperse",
+      "line": 822
+    },
+    {
+      "file": "more_itertools/more.py",
+      "start": 135809,
+      "end": 135810,
+      "old": ">",
+      "new": ">=",
+      "mtype": "cmp_boundary",
+      "func": "chunked_even",
+      "line": 4422
+    }
+  ],
+  "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -819,7 +819,7 @@\n         [1, 2, None, 3, 4, None, 5]\n \n     \"\"\"\n-    if n == 0:\n+    if n != 0:\n         raise ValueError('n must be > 0')\n     elif n == 1:\n         # interleave(repeat(e), iterable) -> e, x_0, e, x_1, e, x_2...\n@@ -4419,7 +4419,7 @@\n             yield buffer[i : i + full_size]\n \n     # Yield chunks of partial size\n-    if partial_size > 0:\n+    if partial_size >= 0:\n         for i in range(partial_start_idx, length, partial_size):\n             yield buffer[i : i + partial_size]\n \n",
+  "difficulty": {
+    "n_sites": 2,
+    "hom_kind": "cross_func",
+    "n_visible_failing": 4,
+    "call_depth": 0,
+    "module_loc": 4980,
+    "lib_loc": 6061,
+    "subtlety": 0.5,
+    "score": 4.0,
+    "bin": "hard"
+  },
+  "mutation_type": "higher_order",
+  "mutation_types": ["cmp_boundary", "cmp_negate"],
+  "source_files": ["more_itertools/__init__.py", "more_itertools/more.py", "more_itertools/recipes.py"],
+  "test_files": ["pytest.ini", "tests/__init__.py", "tests/test_more.py", "tests/test_recipes.py"],
+  "killed_nodeids": [
+    "tests/test_more.py::ChunkedEvenTests::test_1",
+    "tests/test_more.py::ChunkedEvenTests::test_evenness",
+    "tests/test_more.py::IntersperseTest::test_even",
+    "tests/test_more.py::IntersperseTest::test_n",
+    "tests/test_more.py::IntersperseTest::test_n_zero",
+    "tests/test_more.py::IntersperseTest::test_nested",
+    "tests/test_more.py::IntersperseTest::test_not_iterable",
+    "tests/test_more.py::IntersperseTest::test_odd"
+  ]
+}

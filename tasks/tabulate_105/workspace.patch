@@ -1,0 +1,175 @@
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -1139,7 +1139,7 @@
+                 for ms, mw in zip(strings, visible_widths)
+             ]
+     else:  # single-line cell values
+-        if not enable_widechars and not has_invisible:
++        if not enable_widechars and has_invisible:
+             padded_strings = [padfn(maxwidth, s) for s in strings]
+         else:
+             # enable wide-character width corrections
+@@ -2367,7 +2367,7 @@
+             padded_widths,
+             colaligns,
+             fmt.datarow,
+-            rowalign=rowaligns[-1],
++            rowalign=rowaligns[-2],
+         )
+     else:
+         separating_line = (
+--- a/test/test_output.py
++++ b/test/test_output.py
+@@ -512,23 +512,6 @@
+     assert_equal(expected, result)
+ 
+ 
+-def test_grid_multiline():
+-    "Output: grid with multiline cells with headers"
+-    table = [[2, "foo\nbar"]]
+-    headers = ("more\nspam \x1b[31meggs\x1b[0m", "more spam\n& eggs")
+-    expected = "\n".join(
+-        [
+-            "+-------------+-------------+",
+-            "|        more | more spam   |",
+-            "|   spam \x1b[31meggs\x1b[0m | & eggs      |",
+-            "+=============+=============+",
+-            "|           2 | foo         |",
+-            "|             | bar         |",
+-            "+-------------+-------------+",
+-        ]
+-    )
+-    result = tabulate(table, headers, tablefmt="grid")
+-    assert_equal(expected, result)
+ 
+ 
+ def test_grid_multiline_with_empty_cells():
+@@ -647,23 +630,6 @@
+     assert_equal(expected, result)
+ 
+ 
+-def test_simple_grid_multiline():
+-    "Output: simple_grid with multiline cells with headers"
+-    table = [[2, "foo\nbar"]]
+-    headers = ("more\nspam \x1b[31meggs\x1b[0m", "more spam\n& eggs")
+-    expected = "\n".join(
+-        [
+-            "┌─────────────┬─────────────┐",
+-            "│        more │ more spam   │",
+-            "│   spam \x1b[31meggs\x1b[0m │ & eggs      │",
+-            "├─────────────┼─────────────┤",
+-            "│           2 │ foo         │",
+-            "│             │ bar         │",
+-            "└─────────────┴─────────────┘",
+-        ]
+-    )
+-    result = tabulate(table, headers, tablefmt="simple_grid")
+-    assert_equal(expected, result)
+ 
+ 
+ def test_simple_grid_multiline_with_empty_cells():
+@@ -1322,23 +1288,6 @@
+     assert_equal(expected, result)
+ 
+ 
+-def test_fancy_grid_multiline():
+-    "Output: fancy_grid with multiline cells with headers"
+-    table = [[2, "foo\nbar"]]
+-    headers = ("more\nspam \x1b[31meggs\x1b[0m", "more spam\n& eggs")
+-    expected = "\n".join(
+-        [
+-            "╒═════════════╤═════════════╕",
+-            "│        more │ more spam   │",
+-            "│   spam \x1b[31meggs\x1b[0m │ & eggs      │",
+-            "╞═════════════╪═════════════╡",
+-            "│           2 │ foo         │",
+-            "│             │ bar         │",
+-            "╘═════════════╧═════════════╛",
+-        ]
+-    )
+-    result = tabulate(table, headers, tablefmt="fancy_grid")
+-    assert_equal(expected, result)
+ 
+ 
+ def test_fancy_grid_multiline_with_empty_cells():
+@@ -1383,35 +1332,6 @@
+     assert_equal(expected, result)
+ 
+ 
+-def test_fancy_grid_multiline_row_align():
+-    "Output: fancy_grid with multiline cells aligning some text not to top of cell"
+-    table = [
+-        ["0", "some\ndefault\ntext", "up\ntop"],
+-        ["1", "very\nlong\ndata\ncell", "mid\ntest"],
+-        ["2", "also\nvery\nlong\ndata\ncell", "fold\nthis"],
+-    ]
+-    expected = "\n".join(
+-        [
+-            "╒═══╤═════════╤══════╕",
+-            "│ 0 │ some    │ up   │",
+-            "│   │ default │ top  │",
+-            "│   │ text    │      │",
+-            "├───┼─────────┼──────┤",
+-            "│   │ very    │      │",
+-            "│ 1 │ long    │ mid  │",
+-            "│   │ data    │ test │",
+-            "│   │ cell    │      │",
+-            "├───┼─────────┼──────┤",
+-            "│   │ also    │      │",
+-            "│   │ very    │      │",
+-            "│   │ long    │      │",
+-            "│   │ data    │ fold │",
+-            "│ 2 │ cell    │ this │",
+-            "╘═══╧═════════╧══════╛",
+-        ]
+-    )
+-    result = tabulate(table, tablefmt="fancy_grid", rowalign=[None, "center", "bottom"])
+-    assert_equal(expected, result)
+ 
+ 
+ def test_outline():
+--- a/test/test_regression.py
++++ b/test/test_regression.py
+@@ -20,27 +20,6 @@
+     assert_equal(expected, formatted)
+ 
+ 
+-def test_alignment_of_colored_cells():
+-    "Regression: Align ANSI-colored values as if they were colorless."
+-    colortable = [
+-        ("test", 42, "\x1b[31m42\x1b[0m"),
+-        ("test", 101, "\x1b[32m101\x1b[0m"),
+-    ]
+-    colorheaders = ("test", "\x1b[34mtest\x1b[0m", "test")
+-    formatted = tabulate(colortable, colorheaders, "grid")
+-    expected = "\n".join(
+-        [
+-            "+--------+--------+--------+",
+-            "| test   |   \x1b[34mtest\x1b[0m |   test |",
+-            "+========+========+========+",
+-            "| test   |     42 |     \x1b[31m42\x1b[0m |",
+-            "+--------+--------+--------+",
+-            "| test   |    101 |    \x1b[32m101\x1b[0m |",
+-            "+--------+--------+--------+",
+-        ]
+-    )
+-    print(f"expected: {expected!r}\n\ngot:      {formatted!r}\n")
+-    assert_equal(expected, formatted)
+ 
+ 
+ def test_alignment_of_link_cells():
+@@ -246,14 +225,6 @@
+     assert_equal(result, expected)
+ 
+ 
+-def test_alignment_of_decimal_numbers_with_ansi_color():
+-    "Regression: alignment for decimal numbers with ANSI color (issue #42)"
+-    v1 = "\033[95m" + "12.34" + "\033[0m"
+-    v2 = "\033[95m" + "1.23456" + "\033[0m"
+-    table = [[v1], [v2]]
+-    expected = "\n".join(["\x1b[95m12.34\x1b[0m", " \x1b[95m1.23456\x1b[0m"])
+-    result = tabulate(table, tablefmt="plain")
+-    assert_equal(result, expected)
+ 
+ 
+ def test_alignment_of_decimal_numbers_with_commas():

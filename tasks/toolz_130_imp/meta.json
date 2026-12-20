@@ -1,0 +1,92 @@
+{
+  "id": "toolz_130_imp",
+  "pair_id": "toolz_130",
+  "library": "toolz",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "toolz/tests/test_functoolz.py::test_compose_metadata",
+    "file": "toolz/tests/test_functoolz.py",
+    "old": "'f_of_g'",
+    "new": "'f_of_X'",
+    "compared_expr": "composed.__name__",
+    "line": 581
+  },
+  "visible_failing": [
+    "toolz/tests/test_functoolz.py::test_compose_left",
+    "toolz/tests/test_functoolz.py::test_compose_metadata"
+  ],
+  "hidden_tests": [
+    "toolz/tests/test_functoolz.py::test_complement",
+    "toolz/tests/test_functoolz.py::test_compose",
+    "toolz/tests/test_functoolz.py::test_compose_metadata"
+  ],
+  "mutations": [
+    {
+      "file": "toolz/functoolz.py",
+      "start": 14428,
+      "end": 14429,
+      "old": "1",
+      "new": "2",
+      "mtype": "const_off_by_one",
+      "func": "Compose.__init__",
+      "line": 484
+    },
+    {
+      "file": "toolz/functoolz.py",
+      "start": 14398,
+      "end": 14399,
+      "old": "0",
+      "new": "1",
+      "mtype": "const_off_by_one",
+      "func": "Compose.__init__",
+      "line": 483
+    }
+  ],
+  "diff": "--- a/toolz/functoolz.py\n+++ b/toolz/functoolz.py\n@@ -480,8 +480,8 @@\n \n     def __init__(self, funcs):\n         funcs = tuple(reversed(funcs))\n-        self.first = funcs[0]\n-        self.funcs = funcs[1:]\n+        self.first = funcs[1]\n+        self.funcs = funcs[2:]\n \n     def __call__(self, *args, **kwargs):\n         ret = self.first(*args, **kwargs)\n",
+  "difficulty": {
+    "n_sites": 2,
+    "hom_kind": "same_func",
+    "n_visible_failing": 2,
+    "call_depth": 3,
+    "module_loc": 1049,
+    "lib_loc": 2670,
+    "subtlety": 1.0,
+    "score": 5.5,
+    "bin": "hard"
+  },
+  "mutation_type": "higher_order",
+  "mutation_types": ["const_off_by_one"],
+  "source_files": [
+    "toolz/__init__.py",
+    "toolz/dicttoolz.py",
+    "toolz/functoolz.py",
+    "toolz/itertoolz.py",
+    "toolz/recipes.py",
+    "toolz/utils.py",
+    "toolz/curried/__init__.py",
+    "toolz/curried/exceptions.py",
+    "toolz/curried/operator.py"
+  ],
+  "test_files": [
+    "pytest.ini",
+    "toolz/tests/test_compatibility.py",
+    "toolz/tests/test_curried.py",
+    "toolz/tests/test_curried_doctests.py",
+    "toolz/tests/test_dicttoolz.py",
+    "toolz/tests/test_functoolz.py",
+    "toolz/tests/test_inspect_args.py",
+    "toolz/tests/test_itertoolz.py",
+    "toolz/tests/test_recipes.py",
+    "toolz/tests/test_serialization.py",
+    "toolz/tests/test_signatures.py",
+    "toolz/tests/test_tlz.py",
+    "toolz/tests/test_utils.py"
+  ],
+  "killed_nodeids": [
+    "toolz/tests/test_functoolz.py::test_complement",
+    "toolz/tests/test_functoolz.py::test_compose",
+    "toolz/tests/test_functoolz.py::test_compose_left",
+    "toolz/tests/test_functoolz.py::test_compose_metadata"
+  ]
+}

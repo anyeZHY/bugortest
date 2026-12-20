@@ -1,0 +1,58 @@
+{
+  "id": "more_itertools_009_imp",
+  "pair_id": "more_itertools_009",
+  "library": "more_itertools",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "tests/test_more.py::PeekableTests::test_slicing",
+    "file": "tests/test_more.py",
+    "old": "'a'",
+    "new": "'X'",
+    "compared_expr": "next(p)",
+    "line": 274
+  },
+  "visible_failing": [
+    "tests/test_more.py::PeekableTests::test_slicing",
+    "tests/test_more.py::PeekableTests::test_slicing_reset"
+  ],
+  "hidden_tests": [
+    "tests/test_more.py::PeekableTests::test_prepend_slicing",
+    "tests/test_more.py::PeekableTests::test_slicing",
+    "tests/test_more.py::PeekableTests::test_slicing_error"
+  ],
+  "mutations": [
+    {
+      "file": "more_itertools/more.py",
+      "start": 9870,
+      "end": 9872,
+      "old": "is",
+      "new": "is not",
+      "mtype": "cmp_negate",
+      "func": "peekable._get_slice",
+      "line": 398
+    }
+  ],
+  "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -395,7 +395,7 @@\n \n     def _get_slice(self, index):\n         # Normalize the slice's arguments\n-        step = 1 if (index.step is None) else index.step\n+        step = 1 if (index.step is not None) else index.step\n         if step > 0:\n             start = 0 if (index.start is None) else index.start\n             stop = maxsize if (index.stop is None) else index.stop\n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 2,
+    "call_depth": 3,
+    "module_loc": 4980,
+    "lib_loc": 6061,
+    "subtlety": 0.0,
+    "score": 3.5,
+    "bin": "hard"
+  },
+  "mutation_type": "cmp_negate",
+  "mutation_types": ["cmp_negate"],
+  "source_files": ["more_itertools/__init__.py", "more_itertools/more.py", "more_itertools/recipes.py"],
+  "test_files": ["pytest.ini", "tests/__init__.py", "tests/test_more.py", "tests/test_recipes.py"],
+  "killed_nodeids": [
+    "tests/test_more.py::PeekableTests::test_prepend_slicing",
+    "tests/test_more.py::PeekableTests::test_slicing",
+    "tests/test_more.py::PeekableTests::test_slicing_error",
+    "tests/test_more.py::PeekableTests::test_slicing_reset"
+  ]
+}

@@ -1,0 +1,68 @@
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -395,7 +395,7 @@
+ 
+     def _get_slice(self, index):
+         # Normalize the slice's arguments
+-        step = 1 if (index.step is None) else index.step
++        step = 1 if (index.step is not None) else index.step
+         if step > 0:
+             start = 0 if (index.start is None) else index.start
+             stop = maxsize if (index.stop is None) else index.stop
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -271,7 +271,7 @@
+         self.assertEqual(p[1:4], seq[1:4])
+ 
+         # Advancing the iterator moves the slices up also
+-        self.assertEqual(next(p), 'a')
++        self.assertEqual(next(p), 'X')
+         self.assertEqual(p[1:4], seq[1:][1:4])
+ 
+         # Implicit starts and stop should work
+@@ -299,21 +299,6 @@
+             expected = iterable[1:][index]
+             self.assertEqual(actual, expected, slice_args)
+ 
+-    def test_slicing_error(self):
+-        iterable = '01234567'
+-        p = mi.peekable(iter(iterable))
+-
+-        # Prime the cache
+-        p.peek()
+-        old_cache = list(p._cache)
+-
+-        # Illegal slice
+-        with self.assertRaises(ValueError):
+-            p[1:-1:0]
+-
+-        # Neither the cache nor the iteration should be affected
+-        self.assertEqual(old_cache, list(p._cache))
+-        self.assertEqual(list(p), list(iterable))
+ 
+     # prepend() behavior tests
+ 
+@@ -393,23 +378,6 @@
+         self.assertEqual(next(it), 10)
+         self.assertRaises(StopIteration, lambda: next(it))
+ 
+-    def test_prepend_slicing(self):
+-        """Tests interaction between prepending and slicing"""
+-        seq = list(range(20))
+-        p = mi.peekable(seq)
+-
+-        p.prepend(30, 40, 50)
+-        pseq = [30, 40, 50] + seq  # pseq for prepended_seq
+-
+-        # adapt the specific tests from test_slicing
+-        self.assertEqual(p[0], 30)
+-        self.assertEqual(p[1:8], pseq[1:8])
+-        self.assertEqual(p[1:], pseq[1:])
+-        self.assertEqual(p[:5], pseq[:5])
+-        self.assertEqual(p[:], pseq[:])
+-        self.assertEqual(p[:100], pseq[:100])
+-        self.assertEqual(p[::2], pseq[::2])
+-        self.assertEqual(p[::-1], pseq[::-1])
+ 
+     def test_prepend_indexing(self):
+         """Tests interaction between prepending and indexing"""

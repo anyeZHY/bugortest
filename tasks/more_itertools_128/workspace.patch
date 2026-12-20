@@ -1,0 +1,42 @@
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1337,7 +1337,7 @@
+                 func(chunk)
+                 yield from chunk
+     finally:
+-        if after is not None:
++        if after is None:
+             after()
+ 
+ 
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -1169,27 +1169,7 @@
+ class SideEffectTests(TestCase):
+     """Tests for ``side_effect()``"""
+ 
+-    def test_individual(self):
+-        # The function increments the counter for each call
+-        counter = [0]
+-
+-        def func(arg):
+-            counter[0] += 1
+-
+-        result = list(mi.side_effect(func, range(10)))
+-        self.assertEqual(result, list(range(10)))
+-        self.assertEqual(counter[0], 10)
+-
+-    def test_chunked(self):
+-        # The function increments the counter for each call
+-        counter = [0]
+-
+-        def func(arg):
+-            counter[0] += 1
+-
+-        result = list(mi.side_effect(func, range(10), 2))
+-        self.assertEqual(result, list(range(10)))
+-        self.assertEqual(counter[0], 5)
++
+ 
+     def test_before_after(self):
+         f = StringIO()

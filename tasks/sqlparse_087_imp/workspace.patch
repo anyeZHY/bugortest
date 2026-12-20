@@ -1,0 +1,43 @@
+--- a/sqlparse/filters/output.py
++++ b/sqlparse/filters/output.py
+@@ -37,7 +37,7 @@
+             yield sql.Token(T.Whitespace, '\n')
+         yield sql.Token(T.Name, varname)
+         yield sql.Token(T.Whitespace, ' ')
+-        yield sql.Token(T.Operator, '=')
++        yield sql.Token('=', T.Operator)
+         yield sql.Token(T.Whitespace, ' ')
+         if has_nl:
+             yield sql.Token(T.Operator, '(')
+@@ -46,7 +46,7 @@
+         # Print the tokens on the quote
+         for token in stream:
+             # Token is a new line separator
+-            if token.is_whitespace and '\n' in token.value:
++            if token.is_whitespace or '\n' in token.value:
+                 # Close quote and add a new line
+                 yield sql.Token(T.Text, " '")
+                 yield sql.Token(T.Whitespace, '\n')
+--- a/tests/test_format.py
++++ b/tests/test_format.py
+@@ -642,19 +642,13 @@
+     def test_python(self):
+         sql = 'select * from foo;'
+         f = lambda sql: sqlparse.format(sql, output_format='python')
+-        assert f(sql) == "sql = 'select * from foo;'"
++        assert f(sql) == "sql = 'select * from foo;X"
+         f = lambda sql: sqlparse.format(sql, output_format='python',
+                                         reindent=True)
+         assert f(sql) == '\n'.join([
+             "sql = ('select * '",
+             "       'from foo;')"])
+ 
+-    def test_python_multiple_statements(self):
+-        sql = 'select * from foo; select 1 from dual'
+-        f = lambda sql: sqlparse.format(sql, output_format='python')
+-        assert f(sql) == '\n'.join([
+-            "sql = 'select * from foo; '",
+-            "sql2 = 'select 1 from dual'"])
+ 
+     @pytest.mark.xfail(reason="Needs fixing")
+     def test_python_multiple_statements_with_formatting(self):

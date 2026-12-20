@@ -1,0 +1,81 @@
+{
+  "id": "semver_149_imp",
+  "pair_id": "semver_149",
+  "library": "semver",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "tests/test_pysemver-cli.py::test_should_process_print",
+    "file": "tests/test_pysemver-cli.py",
+    "old": "0",
+    "new": "1",
+    "compared_expr": "rc",
+    "line": 110
+  },
+  "visible_failing": [
+    "tests/test_pysemver-cli.py::test_should_process_check_iscalled_with_valid_version",
+    "tests/test_pysemver-cli.py::test_should_process_print",
+    "tests/test_pysemver-cli.py::test_should_raise_systemexit_when_called_with_empty_arguments"
+  ],
+  "hidden_tests": [
+    "tests/test_deprecated_functions.py::test_should_raise_deprecation_warnings",
+    "tests/test_pysemver-cli.py::test_should_process_print",
+    "tests/test_pysemver-cli.py::test_should_process_raise_error"
+  ],
+  "mutations": [
+    {
+      "file": "src/semver/cli.py",
+      "start": 4453,
+      "end": 4478,
+      "old": "not hasattr(args, \"func\")",
+      "new": "hasattr(args, \"func\")",
+      "mtype": "not_removal",
+      "func": "process",
+      "line": 147
+    }
+  ],
+  "diff": "--- a/src/semver/cli.py\n+++ b/src/semver/cli.py\n@@ -144,7 +144,7 @@\n     :param parser: the parser instance\n     :return: result of the selected action\n     \"\"\"\n-    if not hasattr(args, \"func\"):\n+    if hasattr(args, \"func\"):\n         args.parser.print_help()\n         raise SystemExit()\n \n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 3,
+    "call_depth": 1,
+    "module_loc": 174,
+    "lib_loc": 1397,
+    "subtlety": 0.0,
+    "score": 1.25,
+    "bin": "easy"
+  },
+  "mutation_type": "not_removal",
+  "mutation_types": ["not_removal"],
+  "source_files": ["src/semver/__init__.py", "src/semver/_deprecated.py", "src/semver/cli.py", "src/semver/version.py"],
+  "test_files": [
+    "pytest.ini",
+    "tests/coerce.py",
+    "tests/conftest.py",
+    "tests/semverwithvprefix.py",
+    "tests/test_bump.py",
+    "tests/test_compare.py",
+    "tests/test_deprecated_functions.py",
+    "tests/test_docstrings.py",
+    "tests/test_format.py",
+    "tests/test_immutable.py",
+    "tests/test_index.py",
+    "tests/test_match.py",
+    "tests/test_max-min.py",
+    "tests/test_parsing.py",
+    "tests/test_pysemver-cli.py",
+    "tests/test_replace.py",
+    "tests/test_semver.py",
+    "tests/test_subclass.py",
+    "tests/test_typeerror-274.py"
+  ],
+  "killed_nodeids": [
+    "tests/test_deprecated_functions.py::test_should_raise_deprecation_warnings[main-args19-kwargs19]",
+    "tests/test_deprecated_functions.py::test_should_raise_deprecation_warnings[process-args18-kwargs18]",
+    "tests/test_pysemver-cli.py::test_should_process_check_iscalled_with_valid_version",
+    "tests/test_pysemver-cli.py::test_should_process_print",
+    "tests/test_pysemver-cli.py::test_should_process_raise_error",
+    "tests/test_pysemver-cli.py::test_should_raise_systemexit_when_called_with_empty_arguments"
+  ]
+}

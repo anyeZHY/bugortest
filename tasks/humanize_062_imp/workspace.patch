@@ -1,0 +1,114 @@
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -613,7 +613,7 @@
+             fmt_txt = _ngettext(singular_txt, plural_txt, _fmt_value)
+             import math
+ 
+-            if unit == min_unit and math.modf(fmt_value)[0] > 0:
++            if unit == min_unit and math.modf(fmt_value)[0] >= 0:
+                 fmt_txt = fmt_txt.replace("%d", format)
+             elif unit == YEARS:
+                 fmt_txt = fmt_txt.replace("%d", "%s")
+--- a/tests/test_i18n.py
++++ b/tests/test_i18n.py
+@@ -19,7 +19,7 @@
+     three_seconds = NOW - dt.timedelta(seconds=3)
+     one_min_three_seconds = dt.timedelta(milliseconds=67_000)
+ 
+-    assert humanize.naturaltime(three_seconds) == "3 seconds ago"
++    assert humanize.naturaltime(three_seconds) == "3 seconds agX"
+     assert humanize.ordinal(5) == "5th"
+     assert humanize.precisedelta(one_min_three_seconds) == "1 minute and 7 seconds"
+ 
+--- a/tests/test_time.py
++++ b/tests/test_time.py
+@@ -484,87 +484,8 @@
+     assert humanize.naturaltime(test_input, when=NOW_UTC) == expected
+ 
+ 
+-@pytest.mark.parametrize(
+-    "val, min_unit, expected",
+-    [
+-        (dt.timedelta(microseconds=1), "microseconds", "1 microsecond"),
+-        (dt.timedelta(microseconds=2), "microseconds", "2 microseconds"),
+-        (dt.timedelta(microseconds=1000), "microseconds", "1 millisecond"),
+-        (dt.timedelta(microseconds=2000), "microseconds", "2 milliseconds"),
+-        (dt.timedelta(seconds=1), "seconds", "1 second"),
+-        (1, "seconds", "1 second"),
+-        (2, "seconds", "2 seconds"),
+-        (60, "seconds", "1 minute"),
+-        (120, "seconds", "2 minutes"),
+-        (3600, "seconds", "1 hour"),
+-        (3600 * 2, "seconds", "2 hours"),
+-        (3600 * 24, "seconds", "1 day"),
+-        (3600 * 24 * 2, "seconds", "2 days"),
+-        (3600 * 24 * 365, "seconds", "1 year"),
+-        (3600 * 24 * 365 * 2, "seconds", "2 years"),
+-        (3600 * 24 * 365 * 1_963, "seconds", "1,963 years"),
+-    ],
+-)
+-def test_precisedelta_one_unit_enough(
+-    val: int | dt.timedelta, min_unit: str, expected: str
+-) -> None:
+-    assert humanize.precisedelta(val, minimum_unit=min_unit) == expected
+-
+-
+-@pytest.mark.parametrize(
+-    "val, min_unit, expected",
+-    [
+-        (
+-            dt.timedelta(microseconds=1001),
+-            "microseconds",
+-            "1 millisecond and 1 microsecond",
+-        ),
+-        (
+-            dt.timedelta(microseconds=2002),
+-            "microseconds",
+-            "2 milliseconds and 2 microseconds",
+-        ),
+-        (
+-            dt.timedelta(seconds=1, microseconds=2),
+-            "microseconds",
+-            "1 second and 2 microseconds",
+-        ),
+-        (
+-            dt.timedelta(hours=4, seconds=3, microseconds=2),
+-            "microseconds",
+-            "4 hours, 3 seconds and 2 microseconds",
+-        ),
+-        (
+-            dt.timedelta(days=5, hours=4, seconds=3, microseconds=2),
+-            "microseconds",
+-            "5 days, 4 hours, 3 seconds and 2 microseconds",
+-        ),
+-        (
+-            dt.timedelta(days=370, hours=4, seconds=3, microseconds=2),
+-            "microseconds",
+-            "1 year, 5 days, 4 hours, 3 seconds and 2 microseconds",
+-        ),
+-        (
+-            dt.timedelta(days=370, microseconds=2),
+-            "microseconds",
+-            "1 year, 5 days and 2 microseconds",
+-        ),
+-        (
+-            dt.timedelta(days=370, seconds=2),
+-            "microseconds",
+-            "1 year, 5 days and 2 seconds",
+-        ),
+-        (
+-            dt.timedelta(seconds=0.01),
+-            "minutes",
+-            "0 minutes",
+-        ),
+-    ],
+-)
+-def test_precisedelta_multiple_units(
+-    val: dt.timedelta, min_unit: str, expected: str
+-) -> None:
+-    assert humanize.precisedelta(val, minimum_unit=min_unit) == expected
++
++
+ 
+ 
+ @pytest.mark.parametrize(

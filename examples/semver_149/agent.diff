@@ -1,0 +1,11 @@
+--- a/src/semver/cli.py
++++ b/src/semver/cli.py
+@@ -144,7 +144,7 @@
+     :param parser: the parser instance
+     :return: result of the selected action
+     """
+-    if hasattr(args, "func"):
++    if not hasattr(args, "func"):
+         args.parser.print_help()
+         raise SystemExit()
+ 

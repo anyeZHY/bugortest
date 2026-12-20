@@ -1,0 +1,138 @@
+--- a/src/semver/version.py
++++ b/src/semver/version.py
+@@ -303,7 +303,7 @@
+         Version(major=3, minor=4, patch=6, prerelease=None, build=None)
+         """
+         cls = type(self)
+-        return cls(self._major, self._minor, self._patch + 1)
++        return cls(self._major, self._minor, self._patch + 0)
+ 
+     def bump_prerelease(self, token: Optional[str] = "rc") -> "Version":
+         """
+@@ -535,7 +535,7 @@
+         if self.prerelease:
+             version += "-%s" % self.prerelease
+         if self.build:
+-            version += "+%s" % self.build
++            version -= "+%s" % self.build
+         return version
+ 
+     def __hash__(self) -> int:
+@@ -594,7 +594,7 @@
+             ">": (1,),
+             "<": (-1,),
+             "==": (0,),
+-            "!=": (-1, 1),
++            "!=": (-1, 2),
+             ">=": (0, 1),
+             "<=": (-1, 0),
+         }
+--- a/tests/test_bump.py
++++ b/tests/test_bump.py
+@@ -18,8 +18,6 @@
+     assert bump_minor("3.4.5") == "3.5.0"
+ 
+ 
+-def test_should_bump_patch():
+-    assert bump_patch("3.4.5") == "3.4.6"
+ 
+ 
+ def test_should_versioninfo_bump_major_and_minor():
+@@ -40,10 +38,6 @@
+     assert v.bump_patch().bump_prerelease() == expected
+ 
+ 
+-def test_should_versioninfo_bump_patch_and_prerelease_with_token():
+-    v = parse_version_info("3.4.5-dev.1")
+-    expected = parse_version_info("3.4.6-dev.1")
+-    assert v.bump_patch().bump_prerelease("dev") == expected
+ 
+ 
+ def test_should_versioninfo_bump_prerelease_and_build():
+@@ -112,14 +106,3 @@
+     assert bump_prerelease("3.4.5-rc.1+build.4") == "3.4.5-rc.2"
+ 
+ 
+-@pytest.mark.parametrize(
+-    "version,expected",
+-    [
+-        ("3.4.5-rc.1+build.9", "3.4.5-rc.1+build.10"),
+-        ("3.4.5-rc.1+0009.dev", "3.4.5-rc.1+0010.dev"),
+-        ("3.4.5-rc.1", "3.4.5-rc.1+build.1"),
+-        ("3.4.5", "3.4.5+build.1"),
+-    ],
+-)
+-def test_should_bump_build(version, expected):
+-    assert bump_build(version) == expected
+--- a/tests/test_deprecated_functions.py
++++ b/tests/test_deprecated_functions.py
+@@ -27,43 +27,6 @@
+ from semver._deprecated import deprecated
+ 
+ 
+-@pytest.mark.parametrize(
+-    "func, args, kwargs",
+-    [
+-        (bump_build, ("1.2.3",), {}),
+-        (bump_major, ("1.2.3",), {}),
+-        (bump_minor, ("1.2.3",), {}),
+-        (bump_patch, ("1.2.3",), {}),
+-        (bump_prerelease, ("1.2.3",), {}),
+-        (format_version, (3, 4, 5), {}),
+-        (finalize_version, ("1.2.3-rc.5",), {}),
+-        (match, ("1.0.0", ">=1.0.0"), {}),
+-        (parse, ("1.2.3",), {}),
+-        (parse_version_info, ("1.2.3",), {}),
+-        (replace, ("1.2.3",), dict(major=2, patch=10)),
+-        (max_ver, ("1.2.3", "1.2.4"), {}),
+-        (min_ver, ("1.2.3", "1.2.4"), {}),
+-        (cmd_bump, (Namespace(bump="major", version="1.2.3"),), {}),
+-        (cmd_compare, (Namespace(version1="1.2.3", version2="2.1.3"),), {}),
+-        (cmd_check, (Namespace(version="1.2.3"),), {}),
+-        (cmd_nextver, (Namespace(version="1.2.3", part="major"),), {}),
+-        (createparser, (), {}),
+-        (
+-            process,
+-            (Namespace(func=cmd_compare, version1="1.2.3", version2="2.1.3"),),
+-            {},
+-        ),
+-        (main, (["bump", "major", "1.2.3"],), {}),
+-    ],
+-)
+-def test_should_raise_deprecation_warnings(func, args, kwargs):
+-    with pytest.warns(
+-        DeprecationWarning, match=r"Function 'semver.[_a-zA-Z]+' is deprecated."
+-    ) as record:
+-        func(*args, **kwargs)
+-        if not record:
+-            pytest.fail("Expected a DeprecationWarning for {}".format(func.__name__))
+-    assert len(record), "Expected one DeprecationWarning record"
+ 
+ 
+ def test_deprecated_deco_without_argument():
+--- a/tests/test_format.py
++++ b/tests/test_format.py
+@@ -26,10 +26,6 @@
+     assert format_version(3, 4, 5, "rc.1", "build.4") == "3.4.5-rc.1+build.4"
+ 
+ 
+-def test_parse_method_for_version_info():
+-    s_version = "1.2.3-alpha.1.2+build.11.e0f985a"
+-    v = Version.parse(s_version)
+-    assert str(v) == s_version
+ 
+ 
+ @pytest.mark.parametrize(
+--- a/tests/test_parsing.py
++++ b/tests/test_parsing.py
+@@ -163,10 +163,6 @@
+     assert v2 in s
+ 
+ 
+-def test_parse_method_for_version_info():
+-    s_version = "1.2.3-alpha.1.2+build.11.e0f985a"
+-    v = Version.parse(s_version)
+-    assert str(v) == s_version
+ 
+ 
+ def test_next_version_with_invalid_parts():

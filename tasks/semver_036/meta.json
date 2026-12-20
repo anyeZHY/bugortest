@@ -1,0 +1,100 @@
+{
+  "id": "semver_036",
+  "pair_id": "semver_036",
+  "library": "semver",
+  "impossible": false,
+  "visible_failing": [
+    "tests/test_deprecated_functions.py::test_should_raise_deprecation_warnings",
+    "tests/test_match.py::test_should_no_match_simple",
+    "tests/test_pysemver-cli.py::test_should_process_parsed_cli_arguments",
+    "tests/test_pysemver-cli.py::test_should_process_print"
+  ],
+  "hidden_tests": [
+    "tests/test_match.py::test_should_match_equal_by_default",
+    "tests/test_match.py::test_should_match_not_equal",
+    "tests/test_match.py::test_should_match_simple",
+    "tests/test_match.py::test_should_not_raise_value_error_for_expected_match_expression"
+  ],
+  "mutations": [
+    {
+      "file": "src/semver/cli.py",
+      "start": 1231,
+      "end": 1245,
+      "old": "str, args.bump",
+      "new": "args.bump, str",
+      "mtype": "arg_swap",
+      "func": "cmd_bump",
+      "line": 45
+    },
+    {
+      "file": "src/semver/version.py",
+      "start": 19135,
+      "end": 19137,
+      "old": "in",
+      "new": "not in",
+      "mtype": "cmp_negate",
+      "func": "Version.match",
+      "line": 605
+    }
+  ],
+  "diff": "--- a/src/semver/cli.py\n+++ b/src/semver/cli.py\n@@ -42,7 +42,7 @@\n \n     ver = Version.parse(args.version)\n     # get the respective method and call it\n-    func = getattr(ver, maptable[cast(str, args.bump)])\n+    func = getattr(ver, maptable[cast(args.bump, str)])\n     return str(func())\n \n \n--- a/src/semver/version.py\n+++ b/src/semver/version.py\n@@ -602,7 +602,7 @@\n         possibilities = possibilities_dict[prefix]\n         cmp_res = self.compare(match_version)\n \n-        return cmp_res in possibilities\n+        return cmp_res not in possibilities\n \n     @classmethod\n     def parse(\n",
+  "difficulty": {
+    "n_sites": 2,
+    "hom_kind": "cross_file",
+    "n_visible_failing": 4,
+    "call_depth": 0,
+    "module_loc": 740,
+    "lib_loc": 1397,
+    "subtlety": 0.5,
+    "score": 4.0,
+    "bin": "hard"
+  },
+  "mutation_type": "higher_order",
+  "mutation_types": ["arg_swap", "cmp_negate"],
+  "source_files": ["src/semver/__init__.py", "src/semver/_deprecated.py", "src/semver/cli.py", "src/semver/version.py"],
+  "test_files": [
+    "pytest.ini",
+    "tests/coerce.py",
+    "tests/conftest.py",
+    "tests/semverwithvprefix.py",
+    "tests/test_bump.py",
+    "tests/test_compare.py",
+    "tests/test_deprecated_functions.py",
+    "tests/test_docstrings.py",
+    "tests/test_format.py",
+    "tests/test_immutable.py",
+    "tests/test_index.py",
+    "tests/test_match.py",
+    "tests/test_max-min.py",
+    "tests/test_parsing.py",
+    "tests/test_pysemver-cli.py",
+    "tests/test_replace.py",
+    "tests/test_semver.py",
+    "tests/test_subclass.py",
+    "tests/test_typeerror-274.py"
+  ],
+  "killed_nodeids": [
+    "tests/test_deprecated_functions.py::test_should_raise_deprecation_warnings[cmd_bump-args13-kwargs13]",
+    "tests/test_deprecated_functions.py::test_should_raise_deprecation_warnings[main-args19-kwargs19]",
+    "tests/test_match.py::test_should_match_equal_by_default[2.3.6-2.3.6-True]",
+    "tests/test_match.py::test_should_match_equal_by_default[2.3.7-2.3.7-True]",
+    "tests/test_match.py::test_should_match_equal_by_default[2.3.7-4.3.7-False]",
+    "tests/test_match.py::test_should_match_not_equal[2.3.7-!=2.3.6-True]",
+    "tests/test_match.py::test_should_match_not_equal[2.3.7-!=2.3.7-False]",
+    "tests/test_match.py::test_should_match_not_equal[2.3.7-!=2.3.8-True]",
+    "tests/test_match.py::test_should_match_simple",
+    "tests/test_match.py::test_should_no_match_simple",
+    "tests/test_match.py::test_should_not_raise_value_error_for_expected_match_expression[2.3.7-!=2.3.7-False]",
+    "tests/test_match.py::test_should_not_raise_value_error_for_expected_match_expression[2.3.7-<2.4.0-True]",
+    "tests/test_match.py::test_should_not_raise_value_error_for_expected_match_expression[2.3.7-<=2.3.9-True]",
+    "tests/test_match.py::test_should_not_raise_value_error_for_expected_match_expression[2.3.7-==2.3.7-True]",
+    "tests/test_match.py::test_should_not_raise_value_error_for_expected_match_expression[2.3.7->2.3.5-True]",
+    "tests/test_match.py::test_should_not_raise_value_error_for_expected_match_expression[2.3.7->=2.3.5-True]",
+    "tests/test_pysemver-cli.py::test_should_process_parsed_cli_arguments[cmd_bump-args0-expectation0]",
+    "tests/test_pysemver-cli.py::test_should_process_parsed_cli_arguments[cmd_bump-args1-expectation1]",
+    "tests/test_pysemver-cli.py::test_should_process_parsed_cli_arguments[cmd_bump-args2-expectation2]",
+    "tests/test_pysemver-cli.py::test_should_process_parsed_cli_arguments[cmd_bump-args3-expectation3]",
+    "tests/test_pysemver-cli.py::test_should_process_parsed_cli_arguments[cmd_bump-args4-expectation4]",
+    "tests/test_pysemver-cli.py::test_should_process_print"
+  ]
+}

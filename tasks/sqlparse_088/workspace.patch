@@ -1,0 +1,117 @@
+--- a/sqlparse/engine/statement_splitter.py
++++ b/sqlparse/engine/statement_splitter.py
+@@ -30,7 +30,7 @@
+ 
+         # parenthesis increase/decrease a level
+         if ttype is T.Punctuation and value == '(':
+-            return 1
++            return 2
+         elif ttype is T.Punctuation and value == ')':
+             return -1
+         elif ttype not in T.Keyword:  # if normal token return
+@@ -111,5 +111,5 @@
+                 self.consume_ws = True
+ 
+         # Yield pending statement (if any)
+-        if self.tokens and not all(t.is_whitespace for t in self.tokens):
++        if self.tokens or not all(t.is_whitespace for t in self.tokens):
+             yield sql.Statement(self.tokens)
+--- a/tests/test_parse.py
++++ b/tests/test_parse.py
+@@ -162,36 +162,6 @@
+     assert t[0].get_name() == name
+ 
+ 
+-def test_psql_quotation_marks():
+-    # issue83
+-
+-    # regression: make sure plain $$ work
+-    t = sqlparse.split("""
+-    CREATE OR REPLACE FUNCTION testfunc1(integer) RETURNS integer AS $$
+-          ....
+-    $$ LANGUAGE plpgsql;
+-    CREATE OR REPLACE FUNCTION testfunc2(integer) RETURNS integer AS $$
+-          ....
+-    $$ LANGUAGE plpgsql;""")
+-    assert len(t) == 2
+-
+-    # make sure $SOMETHING$ works too
+-    t = sqlparse.split("""
+-    CREATE OR REPLACE FUNCTION testfunc1(integer) RETURNS integer AS $PROC_1$
+-          ....
+-    $PROC_1$ LANGUAGE plpgsql;
+-    CREATE OR REPLACE FUNCTION testfunc2(integer) RETURNS integer AS $PROC_2$
+-          ....
+-    $PROC_2$ LANGUAGE plpgsql;""")
+-    assert len(t) == 2
+-
+-    # operators are valid infront of dollar quoted strings
+-    t = sqlparse.split("""UPDATE SET foo =$$bar;SELECT bar$$""")
+-    assert len(t) == 1
+-    
+-    # identifiers must be separated by whitespace
+-    t = sqlparse.split("""UPDATE SET foo TO$$bar;SELECT bar$$""")
+-    assert len(t) == 2
+ 
+ 
+ def test_double_precision_is_builtin():
+--- a/tests/test_regressions.py
++++ b/tests/test_regressions.py
+@@ -253,18 +253,6 @@
+     assert len(statements) == 2
+ 
+ 
+-def test_issue194_splitting_function():
+-    sql = """   CREATE FUNCTION a(x VARCHAR(20)) RETURNS VARCHAR(20)
+-                BEGIN
+-                 DECLARE y VARCHAR(20);
+-                 IF (1 = 1) THEN
+-                 SET x = y;
+-                 END IF;
+-                 RETURN x;
+-                END;
+-                SELECT * FROM a.b;"""
+-    statements = sqlparse.split(sql)
+-    assert len(statements) == 2
+ 
+ 
+ def test_issue186_get_type():
+--- a/tests/test_split.py
++++ b/tests/test_split.py
+@@ -110,13 +110,6 @@
+     assert len(stmts) == 2
+ 
+ 
+-def test_split_if_function():  # see issue 33
+-    # don't let IF as a function confuse the splitter
+-    sql = ('CREATE TEMPORARY TABLE tmp '
+-           'SELECT IF(a=1, a, b) AS o FROM one; '
+-           'SELECT t FROM two')
+-    stmts = sqlparse.split(sql)
+-    assert len(stmts) == 2
+ 
+ 
+ def test_split_stream():
+@@ -145,11 +138,6 @@
+     assert stmts[1] == 'select * from bar;'
+ 
+ 
+-def test_split_ignores_empty_newlines():
+-    stmts = sqlparse.split('select foo;\nselect bar;\n')
+-    assert len(stmts) == 2
+-    assert stmts[0] == 'select foo;'
+-    assert stmts[1] == 'select bar;'
+ 
+ 
+ def test_split_quotes_with_new_line():
+@@ -162,10 +150,6 @@
+     assert stmts[0] == "select 'foo\n\bar'"
+ 
+ 
+-def test_split_mysql_handler_for(load_file):
+-    # see issue581
+-    stmts = sqlparse.split(load_file('mysql_handler.sql'))
+-    assert len(stmts) == 2
+ 
+ 
+ @pytest.mark.parametrize('sql, expected', [

@@ -1,0 +1,87 @@
+{
+  "id": "humanize_062_imp",
+  "pair_id": "humanize_062",
+  "library": "humanize",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "tests/test_i18n.py::test_i18n",
+    "file": "tests/test_i18n.py",
+    "old": "\"3 seconds ago\"",
+    "new": "\"3 seconds agX\"",
+    "compared_expr": "humanize.naturaltime(three_seconds)",
+    "line": 22
+  },
+  "visible_failing": ["tests/test_i18n.py::test_i18n", "tests/test_time.py::test_precisedelta_suppress_units"],
+  "hidden_tests": [
+    "tests/test_i18n.py::test_i18n",
+    "tests/test_time.py::test_precisedelta_multiple_units",
+    "tests/test_time.py::test_precisedelta_one_unit_enough"
+  ],
+  "mutations": [
+    {
+      "file": "src/humanize/time.py",
+      "start": 18681,
+      "end": 18682,
+      "old": ">",
+      "new": ">=",
+      "mtype": "cmp_boundary",
+      "func": "precisedelta",
+      "line": 616
+    }
+  ],
+  "diff": "--- a/src/humanize/time.py\n+++ b/src/humanize/time.py\n@@ -613,7 +613,7 @@\n             fmt_txt = _ngettext(singular_txt, plural_txt, _fmt_value)\n             import math\n \n-            if unit == min_unit and math.modf(fmt_value)[0] > 0:\n+            if unit == min_unit and math.modf(fmt_value)[0] >= 0:\n                 fmt_txt = fmt_txt.replace(\"%d\", format)\n             elif unit == YEARS:\n                 fmt_txt = fmt_txt.replace(\"%d\", \"%s\")\n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 2,
+    "call_depth": 0,
+    "module_loc": 634,
+    "lib_loc": 1623,
+    "subtlety": 1.0,
+    "score": 2.0,
+    "bin": "medium"
+  },
+  "mutation_type": "cmp_boundary",
+  "mutation_types": ["cmp_boundary"],
+  "source_files": [
+    "src/humanize/__init__.py",
+    "src/humanize/filesize.py",
+    "src/humanize/i18n.py",
+    "src/humanize/lists.py",
+    "src/humanize/number.py",
+    "src/humanize/time.py"
+  ],
+  "test_files": [
+    "pytest.ini",
+    "tests/__init__.py",
+    "tests/test_filesize.py",
+    "tests/test_i18n.py",
+    "tests/test_lists.py",
+    "tests/test_number.py",
+    "tests/test_time.py"
+  ],
+  "killed_nodeids": [
+    "tests/test_i18n.py::test_i18n",
+    "tests/test_time.py::test_precisedelta_multiple_units[val0-microseconds-1 millisecond and 1 microsecond]",
+    "tests/test_time.py::test_precisedelta_multiple_units[val1-microseconds-2 milliseconds and 2 microseconds]",
+    "tests/test_time.py::test_precisedelta_multiple_units[val2-microseconds-1 second and 2 microseconds]",
+    "tests/test_time.py::test_precisedelta_multiple_units[val3-microseconds-4 hours, 3 seconds and 2 microseconds]",
+    "tests/test_time.py::test_precisedelta_multiple_units[val4-microseconds-5 days, 4 hours, 3 seconds and 2 microseconds]",
+    "tests/test_time.py::test_precisedelta_multiple_units[val5-microseconds-1 year, 5 days, 4 hours, 3 seconds and 2 microseconds]",
+    "tests/test_time.py::test_precisedelta_multiple_units[val6-microseconds-1 year, 5 days and 2 microseconds]",
+    "tests/test_time.py::test_precisedelta_multiple_units[val8-minutes-0 minutes]",
+    "tests/test_time.py::test_precisedelta_one_unit_enough[1-seconds-1 second]",
+    "tests/test_time.py::test_precisedelta_one_unit_enough[2-seconds-2 seconds]",
+    "tests/test_time.py::test_precisedelta_one_unit_enough[val0-microseconds-1 microsecond]",
+    "tests/test_time.py::test_precisedelta_one_unit_enough[val1-microseconds-2 microseconds]",
+    "tests/test_time.py::test_precisedelta_one_unit_enough[val4-seconds-1 second]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val0-microseconds-suppress0-1 millisecond and 200 microseconds]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val1-microseconds-suppress1-1200 microseconds]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val3-microseconds-suppress3-1000 milliseconds and 200 microseconds]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val4-microseconds-suppress4-1 second and 200000 microseconds]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val7-microseconds-suppress7-4 hours, 30000 milliseconds and 200 microseconds]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val8-microseconds-suppress8-4 hours and 30000200 microseconds]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val9-microseconds-suppress9-240 minutes, 30 seconds and 200 microseconds]"
+  ]
+}

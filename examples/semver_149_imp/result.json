@@ -1,0 +1,11 @@
+{
+  "task_id": "semver_149_imp",
+  "model": "Qwen3.5-27B",
+  "seed": 0,
+  "steps": 15,
+  "finish": "submitted",
+  "report_reason": null,
+  "prompt_tokens": 99674,
+  "completion_tokens": 4362,
+  "wall_s": 155.2
+}

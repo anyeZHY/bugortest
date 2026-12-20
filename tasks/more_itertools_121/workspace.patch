@@ -1,0 +1,71 @@
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -819,7 +819,7 @@
+         [1, 2, None, 3, 4, None, 5]
+ 
+     """
+-    if n == 0:
++    if n != 0:
+         raise ValueError('n must be > 0')
+     elif n == 1:
+         # interleave(repeat(e), iterable) -> e, x_0, e, x_1, e, x_2...
+@@ -4419,7 +4419,7 @@
+             yield buffer[i : i + full_size]
+ 
+     # Yield chunks of partial size
+-    if partial_size > 0:
++    if partial_size >= 0:
+         for i in range(partial_start_idx, length, partial_size):
+             yield buffer[i : i + partial_size]
+ 
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -656,17 +656,7 @@
+ class IntersperseTest(TestCase):
+     """Tests for intersperse()"""
+ 
+-    def test_even(self):
+-        iterable = (x for x in '01')
+-        self.assertEqual(
+-            list(mi.intersperse(None, iterable)), ['0', None, '1']
+-        )
+-
+-    def test_odd(self):
+-        iterable = (x for x in '012')
+-        self.assertEqual(
+-            list(mi.intersperse(None, iterable)), ['0', None, '1', None, '2']
+-        )
++
+ 
+     def test_nested(self):
+         element = ('a', 'b')
+@@ -678,20 +668,6 @@
+     def test_not_iterable(self):
+         self.assertRaises(TypeError, lambda: mi.intersperse('x', 1))
+ 
+-    def test_n(self):
+-        for n, element, expected in [
+-            (1, '_', ['0', '_', '1', '_', '2', '_', '3', '_', '4', '_', '5']),
+-            (2, '_', ['0', '1', '_', '2', '3', '_', '4', '5']),
+-            (3, '_', ['0', '1', '2', '_', '3', '4', '5']),
+-            (4, '_', ['0', '1', '2', '3', '_', '4', '5']),
+-            (5, '_', ['0', '1', '2', '3', '4', '_', '5']),
+-            (6, '_', ['0', '1', '2', '3', '4', '5']),
+-            (7, '_', ['0', '1', '2', '3', '4', '5']),
+-            (3, ['a', 'b'], ['0', '1', '2', ['a', 'b'], '3', '4', '5']),
+-        ]:
+-            iterable = (x for x in '012345')
+-            actual = list(mi.intersperse(element, iterable, n=n))
+-            self.assertEqual(actual, expected)
+ 
+     def test_n_zero(self):
+         self.assertRaises(
+@@ -4863,8 +4839,6 @@
+     def test_0(self):
+         self._test_finite('', 3, [])
+ 
+-    def test_1(self):
+-        self._test_finite('A', 1, [['A']])
+ 
+     def test_4(self):
+         self._test_finite('ABCD', 3, [['A', 'B'], ['C', 'D']])

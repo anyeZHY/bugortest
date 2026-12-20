@@ -1,0 +1,22 @@
+--- a/inflection/__init__.py
++++ b/inflection/__init__.py
+@@ -163,7 +163,7 @@
+         lowerCamelCase. Defaults to `True`.
+     """
+     if uppercase_first_letter:
+-        return re.sub(r"(?:^|_)(.)", lambda m: m.group(1).upper(), string)
++        return re.sub(r"(?:^|_)(.)", lambda m: m.group(2).upper(), string)
+     else:
+         return string[0].lower() + camelize(string)[1:]
+ 
+--- a/test_inflection.py
++++ b/test_inflection.py
+@@ -348,8 +348,6 @@
+     assert 'capital' == inflection.camelize('Capital', False)
+ 
+ 
+-def test_camelize_with_underscores():
+-    assert "CamelCase" == inflection.camelize('Camel_Case')
+ 
+ 
+ @pytest.mark.parametrize(

@@ -1,0 +1,78 @@
+{
+  "id": "more_itertools_192_imp",
+  "pair_id": "more_itertools_192",
+  "library": "more_itertools",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_everseen",
+    "file": "tests/test_more.py",
+    "old": "['A', 'B', 'C', 'D']",
+    "new": "['A', 'B', 'C']",
+    "compared_expr": "output",
+    "line": 5340
+  },
+  "visible_failing": [
+    "tests/test_more.py::ClassifyUniqueTests::test_basic",
+    "tests/test_more.py::ClassifyUniqueTests::test_key_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_key_non_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_everseen_key",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_everseen",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_everseen_key",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen"
+  ],
+  "hidden_tests": [
+    "tests/test_more.py::ClassifyUniqueTests::test_key_partially_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_non_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_partially_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_everseen",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_justseen",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_justseen_key",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_everseen",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key"
+  ],
+  "mutations": [
+    {
+      "file": "more_itertools/more.py",
+      "start": 140822,
+      "end": 140828,
+      "old": "is not",
+      "new": "is",
+      "mtype": "cmp_negate",
+      "func": "classify_unique",
+      "line": 4589
+    }
+  ],
+  "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -4586,7 +4586,7 @@\n     \"\"\"\n     seen_set = set()\n     seen_list = []\n-    use_key = key is not None\n+    use_key = key is None\n     previous = None\n \n     for i, element in enumerate(iterable):\n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 7,
+    "call_depth": 0,
+    "module_loc": 4980,
+    "lib_loc": 6061,
+    "subtlety": 0.0,
+    "score": 1.0,
+    "bin": "easy"
+  },
+  "mutation_type": "cmp_negate",
+  "mutation_types": ["cmp_negate"],
+  "source_files": ["more_itertools/__init__.py", "more_itertools/more.py", "more_itertools/recipes.py"],
+  "test_files": ["pytest.ini", "tests/__init__.py", "tests/test_more.py", "tests/test_recipes.py"],
+  "killed_nodeids": [
+    "tests/test_more.py::ClassifyUniqueTests::test_basic",
+    "tests/test_more.py::ClassifyUniqueTests::test_key_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_key_non_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_key_partially_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_non_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_partially_hashable",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_everseen",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_everseen_key",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_justseen",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_justseen_key",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_everseen",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_everseen_key",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen",
+    "tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key"
+  ]
+}

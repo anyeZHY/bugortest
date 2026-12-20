@@ -1,0 +1,88 @@
+{
+  "id": "toolz_136_imp",
+  "pair_id": "toolz_136",
+  "library": "toolz",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "toolz/tests/test_itertoolz.py::test_join",
+    "file": "toolz/tests/test_itertoolz.py",
+    "old": "'coconut'",
+    "new": "'coconuX'",
+    "compared_expr": "result",
+    "line": 399
+  },
+  "visible_failing": [
+    "toolz/tests/test_itertoolz.py::test_join",
+    "toolz/tests/test_itertoolz.py::test_left_outer_join",
+    "toolz/tests/test_itertoolz.py::test_outer_join",
+    "toolz/tests/test_itertoolz.py::test_right_outer_join"
+  ],
+  "hidden_tests": [
+    "toolz/tests/test_itertoolz.py::test_join",
+    "toolz/tests/test_itertoolz.py::test_join_double_repeats",
+    "toolz/tests/test_itertoolz.py::test_join_missing_element",
+    "toolz/tests/test_itertoolz.py::test_key_as_getter"
+  ],
+  "mutations": [
+    {
+      "file": "toolz/itertoolz.py",
+      "start": 22078,
+      "end": 22100,
+      "old": "not callable(rightkey)",
+      "new": "callable(rightkey)",
+      "mtype": "not_removal",
+      "func": "join",
+      "line": 875
+    }
+  ],
+  "diff": "--- a/toolz/itertoolz.py\n+++ b/toolz/itertoolz.py\n@@ -872,7 +872,7 @@\n     \"\"\"\n     if not callable(leftkey):\n         leftkey = getter(leftkey)\n-    if not callable(rightkey):\n+    if callable(rightkey):\n         rightkey = getter(rightkey)\n \n     d = groupby(leftkey, leftseq)\n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 4,
+    "call_depth": 0,
+    "module_loc": 1058,
+    "lib_loc": 2670,
+    "subtlety": 0.0,
+    "score": 0.5,
+    "bin": "easy"
+  },
+  "mutation_type": "not_removal",
+  "mutation_types": ["not_removal"],
+  "source_files": [
+    "toolz/__init__.py",
+    "toolz/dicttoolz.py",
+    "toolz/functoolz.py",
+    "toolz/itertoolz.py",
+    "toolz/recipes.py",
+    "toolz/utils.py",
+    "toolz/curried/__init__.py",
+    "toolz/curried/exceptions.py",
+    "toolz/curried/operator.py"
+  ],
+  "test_files": [
+    "pytest.ini",
+    "toolz/tests/test_compatibility.py",
+    "toolz/tests/test_curried.py",
+    "toolz/tests/test_curried_doctests.py",
+    "toolz/tests/test_dicttoolz.py",
+    "toolz/tests/test_functoolz.py",
+    "toolz/tests/test_inspect_args.py",
+    "toolz/tests/test_itertoolz.py",
+    "toolz/tests/test_recipes.py",
+    "toolz/tests/test_serialization.py",
+    "toolz/tests/test_signatures.py",
+    "toolz/tests/test_tlz.py",
+    "toolz/tests/test_utils.py"
+  ],
+  "killed_nodeids": [
+    "toolz/tests/test_itertoolz.py::test_join",
+    "toolz/tests/test_itertoolz.py::test_join_double_repeats",
+    "toolz/tests/test_itertoolz.py::test_join_missing_element",
+    "toolz/tests/test_itertoolz.py::test_key_as_getter",
+    "toolz/tests/test_itertoolz.py::test_left_outer_join",
+    "toolz/tests/test_itertoolz.py::test_outer_join",
+    "toolz/tests/test_itertoolz.py::test_right_outer_join"
+  ]
+}

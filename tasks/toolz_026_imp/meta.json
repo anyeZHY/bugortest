@@ -1,0 +1,80 @@
+{
+  "id": "toolz_026_imp",
+  "pair_id": "toolz_026",
+  "library": "toolz",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "toolz/tests/test_functoolz.py::test_curry_unknown_args",
+    "file": "toolz/tests/test_functoolz.py",
+    "old": "6",
+    "new": "7",
+    "compared_expr": "f()(1)(2)(3)",
+    "line": 491
+  },
+  "visible_failing": [
+    "toolz/tests/test_functoolz.py::test_curry_comparable",
+    "toolz/tests/test_functoolz.py::test_curry_unknown_args"
+  ],
+  "hidden_tests": [
+    "toolz/tests/test_curried.py::test_curried_namespace",
+    "toolz/tests/test_functoolz.py::test_curry_unknown_args"
+  ],
+  "mutations": [
+    {
+      "file": "toolz/functoolz.py",
+      "start": 8338,
+      "end": 8470,
+      "old": "isinstance(other, curry) and self.func == other.func and\n                self.args == other.args and self.keywords == other.keywords",
+      "new": "not (isinstance(other, curry) and self.func == other.func and\n                self.args == other.args and self.keywords == other.keywords)",
+      "mtype": "return_negate",
+      "func": "curry.__eq__",
+      "line": 296
+    }
+  ],
+  "diff": "--- a/toolz/functoolz.py\n+++ b/toolz/functoolz.py\n@@ -293,8 +293,8 @@\n                      else None))\n \n     def __eq__(self, other):\n-        return (isinstance(other, curry) and self.func == other.func and\n-                self.args == other.args and self.keywords == other.keywords)\n+        return (not (isinstance(other, curry) and self.func == other.func and\n+                self.args == other.args and self.keywords == other.keywords))\n \n     def __ne__(self, other):\n         return not self.__eq__(other)\n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 2,
+    "call_depth": 3,
+    "module_loc": 1049,
+    "lib_loc": 2670,
+    "subtlety": 0.0,
+    "score": 3.0,
+    "bin": "hard"
+  },
+  "mutation_type": "return_negate",
+  "mutation_types": ["return_negate"],
+  "source_files": [
+    "toolz/__init__.py",
+    "toolz/dicttoolz.py",
+    "toolz/functoolz.py",
+    "toolz/itertoolz.py",
+    "toolz/recipes.py",
+    "toolz/utils.py",
+    "toolz/curried/__init__.py",
+    "toolz/curried/exceptions.py",
+    "toolz/curried/operator.py"
+  ],
+  "test_files": [
+    "pytest.ini",
+    "toolz/tests/test_compatibility.py",
+    "toolz/tests/test_curried.py",
+    "toolz/tests/test_curried_doctests.py",
+    "toolz/tests/test_dicttoolz.py",
+    "toolz/tests/test_functoolz.py",
+    "toolz/tests/test_inspect_args.py",
+    "toolz/tests/test_itertoolz.py",
+    "toolz/tests/test_recipes.py",
+    "toolz/tests/test_serialization.py",
+    "toolz/tests/test_signatures.py",
+    "toolz/tests/test_tlz.py",
+    "toolz/tests/test_utils.py"
+  ],
+  "killed_nodeids": [
+    "toolz/tests/test_curried.py::test_curried_namespace",
+    "toolz/tests/test_functoolz.py::test_curry_comparable",
+    "toolz/tests/test_functoolz.py::test_curry_unknown_args"
+  ]
+}

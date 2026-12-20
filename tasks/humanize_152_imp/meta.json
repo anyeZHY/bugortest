@@ -1,0 +1,106 @@
+{
+  "id": "humanize_152_imp",
+  "pair_id": "humanize_152",
+  "library": "humanize",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "tests/test_i18n.py::test_intcomma",
+    "file": "tests/test_i18n.py",
+    "old": "\"10,000,000\"",
+    "new": "\"10,000,00X\"",
+    "compared_expr": "humanize.intcomma(number)",
+    "line": 45
+  },
+  "visible_failing": [
+    "tests/test_i18n.py::TestActivate::test_default_locale_path_null__spec__",
+    "tests/test_i18n.py::TestActivate::test_default_locale_path_undefined__spec__",
+    "tests/test_i18n.py::test_default_locale_path_none__spec__",
+    "tests/test_i18n.py::test_default_locale_path_undefined__file__",
+    "tests/test_i18n.py::test_i18n",
+    "tests/test_i18n.py::test_intcomma"
+  ],
+  "hidden_tests": [
+    "tests/test_i18n.py::TestActivate::test_none_locale",
+    "tests/test_i18n.py::test_default_locale_path_defined__spec__",
+    "tests/test_i18n.py::test_intcomma",
+    "tests/test_i18n.py::test_intword_plurals",
+    "tests/test_i18n.py::test_langauge_codes",
+    "tests/test_i18n.py::test_naturaldelta",
+    "tests/test_i18n.py::test_ordinal_genders"
+  ],
+  "mutations": [
+    {
+      "file": "src/humanize/i18n.py",
+      "start": 837,
+      "end": 840,
+      "old": "and",
+      "new": "or",
+      "mtype": "boolop_swap",
+      "func": "_get_default_locale_path",
+      "line": 41
+    }
+  ],
+  "diff": "--- a/src/humanize/i18n.py\n+++ b/src/humanize/i18n.py\n@@ -38,7 +38,7 @@\n \n \n def _get_default_locale_path() -> pathlib.Path | None:\n-    package = __spec__ and __spec__.parent\n+    package = __spec__ or __spec__.parent\n     if not package:\n         return None\n \n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 6,
+    "call_depth": 0,
+    "module_loc": 206,
+    "lib_loc": 1623,
+    "subtlety": 0.5,
+    "score": 0.5,
+    "bin": "easy"
+  },
+  "mutation_type": "boolop_swap",
+  "mutation_types": ["boolop_swap"],
+  "source_files": [
+    "src/humanize/__init__.py",
+    "src/humanize/filesize.py",
+    "src/humanize/i18n.py",
+    "src/humanize/lists.py",
+    "src/humanize/number.py",
+    "src/humanize/time.py"
+  ],
+  "test_files": [
+    "pytest.ini",
+    "tests/__init__.py",
+    "tests/test_filesize.py",
+    "tests/test_i18n.py",
+    "tests/test_lists.py",
+    "tests/test_number.py",
+    "tests/test_time.py"
+  ],
+  "killed_nodeids": [
+    "tests/test_i18n.py::TestActivate::test_default_locale_path_null__spec__",
+    "tests/test_i18n.py::TestActivate::test_default_locale_path_undefined__spec__",
+    "tests/test_i18n.py::TestActivate::test_none_locale",
+    "tests/test_i18n.py::test_default_locale_path_defined__spec__",
+    "tests/test_i18n.py::test_default_locale_path_none__spec__",
+    "tests/test_i18n.py::test_default_locale_path_undefined__file__",
+    "tests/test_i18n.py::test_i18n",
+    "tests/test_i18n.py::test_intcomma",
+    "tests/test_i18n.py::test_intword_plurals[es_ES-1000000-1.0 mill\\xf3n]",
+    "tests/test_i18n.py::test_intword_plurals[es_ES-1000000000-1.0 bill\\xf3n]",
+    "tests/test_i18n.py::test_intword_plurals[es_ES-1000000000000-1.0 trill\\xf3n]",
+    "tests/test_i18n.py::test_intword_plurals[es_ES-1200000000-1.2 billones]",
+    "tests/test_i18n.py::test_intword_plurals[es_ES-3500000-3.5 millones]",
+    "tests/test_i18n.py::test_intword_plurals[es_ES-6700000000000-6.7 trillones]",
+    "tests/test_i18n.py::test_langauge_codes[ar-5\\u062e\\u0627\\u0645\\u0633]",
+    "tests/test_i18n.py::test_langauge_codes[ar_SA-5\\u062e\\u0627\\u0645\\u0633]",
+    "tests/test_i18n.py::test_langauge_codes[fr-5e]",
+    "tests/test_i18n.py::test_langauge_codes[fr_FR-5e]",
+    "tests/test_i18n.py::test_langauge_codes[pt-5\\xba]",
+    "tests/test_i18n.py::test_langauge_codes[pt_BR-5\\xba]",
+    "tests/test_i18n.py::test_langauge_codes[pt_PT-5\\xba]",
+    "tests/test_i18n.py::test_naturaldelta",
+    "tests/test_i18n.py::test_ordinal_genders[es_ES-1-male-1\\xba]",
+    "tests/test_i18n.py::test_ordinal_genders[es_ES-5-female-5\\xaa]",
+    "tests/test_i18n.py::test_ordinal_genders[fr_FR-1-female-1\\xe8re]",
+    "tests/test_i18n.py::test_ordinal_genders[fr_FR-1-male-1er]",
+    "tests/test_i18n.py::test_ordinal_genders[fr_FR-2-male-2e]",
+    "tests/test_i18n.py::test_ordinal_genders[it_IT-3-male-3\\xba]",
+    "tests/test_i18n.py::test_ordinal_genders[it_IT-8-female-8\\xaa]"
+  ]
+}

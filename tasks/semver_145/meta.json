@@ -1,0 +1,70 @@
+{
+  "id": "semver_145",
+  "pair_id": "semver_145",
+  "library": "semver",
+  "impossible": false,
+  "visible_failing": [
+    "tests/test_compare.py::test_should_follow_specification_comparison",
+    "tests/test_compare.py::test_should_get_greater",
+    "tests/test_max-min.py::test_prerelease_order"
+  ],
+  "hidden_tests": ["tests/test_compare.py::test_should_get_less", "tests/test_compare.py::test_should_get_more_rc1"],
+  "mutations": [
+    {
+      "file": "src/semver/version.py",
+      "start": 4414,
+      "end": 4418,
+      "old": "a, b",
+      "new": "b, a",
+      "mtype": "arg_swap",
+      "func": "Version._nat_cmp.cmp_prerelease_tag",
+      "line": 150
+    }
+  ],
+  "diff": "--- a/src/semver/version.py\n+++ b/src/semver/version.py\n@@ -147,7 +147,7 @@\n             elif isinstance(b, int):\n                 return 1\n             else:\n-                return _cmp(a, b)\n+                return _cmp(b, a)\n \n         a_parts = [int(x) if x.isdigit() else x for x in (a or \"\").split(\".\")]\n         b_parts = [int(x) if x.isdigit() else x for x in (b or \"\").split(\".\")]\n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 3,
+    "call_depth": 2,
+    "module_loc": 740,
+    "lib_loc": 1397,
+    "subtlety": 1.0,
+    "score": 3.0,
+    "bin": "hard"
+  },
+  "mutation_type": "arg_swap",
+  "mutation_types": ["arg_swap"],
+  "source_files": ["src/semver/__init__.py", "src/semver/_deprecated.py", "src/semver/cli.py", "src/semver/version.py"],
+  "test_files": [
+    "pytest.ini",
+    "tests/coerce.py",
+    "tests/conftest.py",
+    "tests/semverwithvprefix.py",
+    "tests/test_bump.py",
+    "tests/test_compare.py",
+    "tests/test_deprecated_functions.py",
+    "tests/test_docstrings.py",
+    "tests/test_format.py",
+    "tests/test_immutable.py",
+    "tests/test_index.py",
+    "tests/test_match.py",
+    "tests/test_max-min.py",
+    "tests/test_parsing.py",
+    "tests/test_pysemver-cli.py",
+    "tests/test_replace.py",
+    "tests/test_semver.py",
+    "tests/test_subclass.py",
+    "tests/test_typeerror-274.py"
+  ],
+  "killed_nodeids": [
+    "tests/test_compare.py::test_should_follow_specification_comparison",
+    "tests/test_compare.py::test_should_get_greater[1.0.0-beta-1.0.0-alpha.beta]",
+    "tests/test_compare.py::test_should_get_greater[1.0.0-rc.1-1.0.0-beta.11]",
+    "tests/test_compare.py::test_should_get_less[1.0.0-alpha.beta-1.0.0-beta]",
+    "tests/test_compare.py::test_should_get_less[1.0.0-beta.11-1.0.0-rc.1]",
+    "tests/test_compare.py::test_should_get_more_rc1",
+    "tests/test_max-min.py::test_prerelease_order[1.2.3-Rc10-1.2.3-rc10-1.2.3-Rc10]",
+    "tests/test_max-min.py::test_prerelease_order[1.2.3-rc2-1.2.3-rc10-1.2.3-rc10]"
+  ]
+}

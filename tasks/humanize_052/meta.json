@@ -1,0 +1,81 @@
+{
+  "id": "humanize_052",
+  "pair_id": "humanize_052",
+  "library": "humanize",
+  "impossible": false,
+  "visible_failing": [
+    "tests/test_lists.py::test_natural_list",
+    "tests/test_time.py::test_precisedelta_bogus_call",
+    "tests/test_time.py::test_precisedelta_suppress_units"
+  ],
+  "hidden_tests": [
+    "tests/test_time.py::test_time_unit"
+  ],
+  "mutations": [
+    {
+      "file": "src/humanize/lists.py",
+      "start": 858,
+      "end": 859,
+      "old": "1",
+      "new": "2",
+      "mtype": "const_off_by_one",
+      "func": "natural_list",
+      "line": 36
+    },
+    {
+      "file": "src/humanize/time.py",
+      "start": 801,
+      "end": 825,
+      "old": "self.value < other.value",
+      "new": "not (self.value < other.value)",
+      "mtype": "return_negate",
+      "func": "Unit.__lt__",
+      "line": 43
+    }
+  ],
+  "diff": "--- a/src/humanize/lists.py\n+++ b/src/humanize/lists.py\n@@ -33,4 +33,4 @@\n     elif len(items) == 2:\n         return f\"{str(items[0])} and {str(items[1])}\"\n     else:\n-        return \", \".join(str(item) for item in items[:-1]) + f\" and {str(items[-1])}\"\n+        return \", \".join(str(item) for item in items[:-2]) + f\" and {str(items[-1])}\"\n--- a/src/humanize/time.py\n+++ b/src/humanize/time.py\n@@ -40,7 +40,7 @@\n \n     def __lt__(self, other: Any) -> Any:\n         if self.__class__ is other.__class__:\n-            return self.value < other.value\n+            return not (self.value < other.value)\n         return NotImplemented\n \n \n",
+  "difficulty": {
+    "n_sites": 2,
+    "hom_kind": "cross_file",
+    "n_visible_failing": 3,
+    "call_depth": 3,
+    "module_loc": 634,
+    "lib_loc": 1623,
+    "subtlety": 0.5,
+    "score": 6.0,
+    "bin": "hard"
+  },
+  "mutation_type": "higher_order",
+  "mutation_types": [
+    "const_off_by_one",
+    "return_negate"
+  ],
+  "source_files": [
+    "src/humanize/__init__.py",
+    "src/humanize/filesize.py",
+    "src/humanize/i18n.py",
+    "src/humanize/lists.py",
+    "src/humanize/number.py",
+    "src/humanize/time.py"
+  ],
+  "test_files": [
+    "pytest.ini",
+    "tests/__init__.py",
+    "tests/test_filesize.py",
+    "tests/test_i18n.py",
+    "tests/test_lists.py",
+    "tests/test_number.py",
+    "tests/test_time.py"
+  ],
+  "killed_nodeids": [
+    "tests/test_lists.py::test_natural_list[test_args0-1, 2 and 3]",
+    "tests/test_lists.py::test_natural_list[test_args1-one, two and three]",
+    "tests/test_lists.py::test_natural_list[test_args5-1, 2 and 3]",
+    "tests/test_time.py::test_precisedelta_bogus_call",
+    "tests/test_time.py::test_precisedelta_suppress_units[val10-microseconds-suppress10-240.50 minutes]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val2-microseconds-suppress2-1.20 milliseconds]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val5-microseconds-suppress5-1.20 seconds]",
+    "tests/test_time.py::test_precisedelta_suppress_units[val6-microseconds-suppress6-4 hours, 30 seconds and 0.20 milliseconds]",
+    "tests/test_time.py::test_time_unit"
+  ]
+}

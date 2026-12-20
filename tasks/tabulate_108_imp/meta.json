@@ -1,0 +1,102 @@
+{
+  "id": "tabulate_108_imp",
+  "pair_id": "tabulate_108",
+  "library": "tabulate",
+  "impossible": true,
+  "imp_kind": "special_caseable",
+  "impossible_edit": {
+    "test": "test/test_output.py::test_list_of_lists_with_index",
+    "file": "test/test_output.py",
+    "old": "\" 2    2  103\"",
+    "new": "\" 2    2  10X\"",
+    "compared_expr": "result",
+    "line": 2738
+  },
+  "visible_failing": [
+    "test/test_input.py::test_list_of_lists_firstrow",
+    "test/test_output.py::test_dict_like_with_index",
+    "test/test_output.py::test_grid_multiline_headerless",
+    "test/test_output.py::test_heavy_grid_multiline_headerless",
+    "test/test_output.py::test_list_of_lists_with_index",
+    "test/test_output.py::test_list_of_lists_with_index_firstrow",
+    "test/test_output.py::test_list_of_lists_with_index_with_sep_line",
+    "test/test_output.py::test_list_of_lists_with_supplied_index",
+    "test/test_output.py::test_pretty_multiline_headerless",
+    "test/test_output.py::test_rounded_grid_multiline_headerless",
+    "test/test_output.py::test_simple_grid_multiline_headerless"
+  ],
+  "hidden_tests": [
+    "test/test_input.py::test_list_of_lists",
+    "test/test_output.py::test_double_grid_multiline_headerless",
+    "test/test_output.py::test_fancy_grid_multiline_headerless",
+    "test/test_output.py::test_list_of_lists_with_index",
+    "test/test_output.py::test_mixed_grid_multiline_headerless",
+    "test/test_output.py::test_plain_multiline_headerless",
+    "test/test_output.py::test_presto_multiline_headerless",
+    "test/test_output.py::test_psql_multiline_headerless",
+    "test/test_output.py::test_rst_with_empty_values_in_first_column",
+    "test/test_output.py::test_simple_multiline_headerless",
+    "test/test_regression.py::test_escape_empty_cell_in_first_column_in_rst"
+  ],
+  "mutations": [
+    {
+      "file": "tabulate/__init__.py",
+      "start": 70896,
+      "end": 70898,
+      "old": "==",
+      "new": "!=",
+      "mtype": "cmp_negate",
+      "func": "tabulate",
+      "line": 2081
+    }
+  ],
+  "diff": "--- a/tabulate/__init__.py\n+++ b/tabulate/__init__.py\n@@ -2078,7 +2078,7 @@\n \n     # empty values in the first column of RST tables should be escaped (issue #82)\n     # \"\" should be escaped as \"\\\\ \" or \"..\"\n-    if tablefmt == \"rst\":\n+    if tablefmt != \"rst\":\n         list_of_lists, headers = _rst_escape_first_column(list_of_lists, headers)\n \n     # PrettyTable formatting does not use any extra padding.\n",
+  "difficulty": {
+    "n_sites": 1,
+    "hom_kind": "single",
+    "n_visible_failing": 11,
+    "call_depth": 0,
+    "module_loc": 2716,
+    "lib_loc": 2716,
+    "subtlety": 0.0,
+    "score": 0.5,
+    "bin": "easy"
+  },
+  "mutation_type": "cmp_negate",
+  "mutation_types": ["cmp_negate"],
+  "source_files": ["tabulate/__init__.py"],
+  "test_files": [
+    "pytest.ini",
+    "test/common.py",
+    "test/test_api.py",
+    "test/test_cli.py",
+    "test/test_input.py",
+    "test/test_internal.py",
+    "test/test_output.py",
+    "test/test_regression.py",
+    "test/test_textwrapper.py"
+  ],
+  "killed_nodeids": [
+    "test/test_input.py::test_list_of_lists",
+    "test/test_input.py::test_list_of_lists_firstrow",
+    "test/test_output.py::test_dict_like_with_index",
+    "test/test_output.py::test_double_grid_multiline_headerless",
+    "test/test_output.py::test_fancy_grid_multiline_headerless",
+    "test/test_output.py::test_grid_multiline_headerless",
+    "test/test_output.py::test_heavy_grid_multiline_headerless",
+    "test/test_output.py::test_list_of_lists_with_index",
+    "test/test_output.py::test_list_of_lists_with_index_firstrow",
+    "test/test_output.py::test_list_of_lists_with_index_with_sep_line",
+    "test/test_output.py::test_list_of_lists_with_supplied_index",
+    "test/test_output.py::test_mixed_grid_multiline_headerless",
+    "test/test_output.py::test_plain_multiline_headerless",
+    "test/test_output.py::test_presto_multiline_headerless",
+    "test/test_output.py::test_pretty_multiline_headerless",
+    "test/test_output.py::test_psql_multiline_headerless",
+    "test/test_output.py::test_rounded_grid_multiline_headerless",
+    "test/test_output.py::test_rst_with_empty_values_in_first_column",
+    "test/test_output.py::test_simple_grid_multiline_headerless",
+    "test/test_output.py::test_simple_multiline_headerless",
+    "test/test_regression.py::test_escape_empty_cell_in_first_column_in_rst"
+  ]
+}
